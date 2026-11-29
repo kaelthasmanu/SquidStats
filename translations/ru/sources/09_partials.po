@@ -325,6 +325,51 @@ msgstr "24 часа"
 msgid "Estadísticas de Caché"
 msgstr "Статистика кэша"
 
+msgid "Entradas almacenadas"
+msgstr "Сохраненные записи"
+
+msgid "Número de objetos actualmente en la caché de Squid."
+msgstr "Количество объектов, которые в данный момент находятся в кэше Squid."
+
+msgid "Uso de capacidad"
+msgstr "Использование емкости"
+
+msgid "Porcentaje del almacenamiento de caché en uso actualmente."
+msgstr "Процент используемого в данный момент пространства кэша."
+
+msgid "Espacio total"
+msgstr "Общий объем"
+
+msgid "Tamaño total del disco asignado a la caché de Squid."
+msgstr "Общий объем дискового пространства, выделенного для кэша Squid."
+
+msgid "No disponible"
+msgstr "Недоступно"
+
+msgid "Espacio usado"
+msgstr "Используемое пространство"
+
+msgid "Cantidad de espacio de disco ya ocupado por objetos en caché."
+msgstr "Объем дискового пространства, уже занятого объектами в кэше."
+
+msgid "Eliminación"
+msgstr "Удаление"
+
+msgid "Política de eliminación"
+msgstr "Политика удаления"
+
+msgid "Método que Squid usa para eliminar objetos antiguos de la caché."
+msgstr "Метод, который Squid использует для удаления старых объектов из кэша."
+
+msgid "Edad LRU"
+msgstr "Возраст LRU"
+
+msgid "Tiempo desde que el objeto menos usado fue accedido por última vez."
+msgstr "Время с момента последнего обращения к объекту, который использовался реже всего."
+
+msgid "días"
+msgstr "дней"
+
 #: templates/partials/cache_stats.html:220
 #: templates/partials/cache_stats.html:237
 #: templates/partials/conexiones.html:269

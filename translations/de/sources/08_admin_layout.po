@@ -269,6 +269,10 @@ msgstr "Statistiken"
 msgid "Actividad y logs de usuarios"
 msgstr "Benutzeraktivität und Logs"
 
+#: templates/components/navbar.html:63
+msgid "Actividad y logs de usuarios y grupos"
+msgstr "Aktivität und Protokolle von Benutzern und Gruppen"
+
 #: templates/admin/navbar.html:66 templates/components/navbar.html:67
 msgid "Reportes y gráficas avanzadas"
 msgstr "Berichte und erweiterte Diagramme"
@@ -307,6 +311,14 @@ msgstr "Squid-Pakete und -Konfiguration aktualisieren"
 #: templates/admin/navbar.html:129 templates/components/navbar.html:128
 msgid "Actualizar aplicación web SquidStats"
 msgstr "SquidStats-Webanwendung aktualisieren"
+
+#: templates/components/navbar.html:652
+msgid "Nueva versión de Squid disponible:"
+msgstr "Neue Squid-Version verfügbar:"
+
+#: templates/components/navbar.html:653
+msgid "Nueva versión de SquidStats disponible:"
+msgstr "Neue SquidStats-Version verfügbar:"
 
 #: templates/admin/navbar.html:131 templates/admin/navbar.html:189
 #: templates/components/navbar.html:130 templates/components/navbar.html:208

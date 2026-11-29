@@ -780,8 +780,8 @@ msgid "SWAP Usada: "
 msgstr "Подержанный SWAP: "
 
 #: templates/cacheView.html
-msgid "Uso de CPU (%)"
-msgstr "Использование процессора (%)"
+msgid "Uso de CPU"
+msgstr "Использование процессора"
 
 #: templates/cacheView.html
 msgid "RAM Usada"
