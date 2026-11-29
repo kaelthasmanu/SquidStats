@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SquidStats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 08:51+0000\n"
-"PO-Revision-Date: 2026-10-12 08:51+0000\n"
+"POT-Creation-Date: 2026-11-29 01:32+0000\n"
+"PO-Revision-Date: 2026-11-29 01:32+0000\n"
 "Last-Translator: \n"
 "Language: ru\n"
 "Language-Team: ru <LL@li.org>\n"
@@ -603,6 +603,10 @@ msgstr "Активность пользователя"
 #: routes/i18n_routes.py:156
 msgid "Rango de fechas"
 msgstr "Диапазон дат"
+
+#: routes/main_routes.py
+msgid "No disponible"
+msgstr "Недоступно"
 
 # SquidStats — English translations
 # Edit this file here and keep it in sync manually if desired.
@@ -5342,6 +5346,30 @@ msgstr "Подержанный своп"
 
 msgid "SWAP Usada: "
 msgstr "Подержанный SWAP: "
+
+#: templates/cacheView.html
+msgid "Uso de CPU (%)"
+msgstr "Использование процессора (%)"
+
+#: templates/cacheView.html
+msgid "RAM Usada"
+msgstr "Используемая оперативная память"
+
+#: templates/cacheView.html
+msgid "RAM Usada: "
+msgstr "Используемая оперативная память: "
+
+#: templates/cacheView.html
+msgid "Subida (Mbps)"
+msgstr "Отправка (Мбит/с)"
+
+#: templates/cacheView.html
+msgid "Bajada (Mbps)"
+msgstr "Загрузка (Мбит/с)"
+
+#: templates/auditor.html
+msgid "Respuestas"
+msgstr "Ответы"
 
 msgid "Instalación .deb detectada."
 msgstr "Обнаружен пакет .deb."
