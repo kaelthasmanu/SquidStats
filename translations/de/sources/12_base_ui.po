@@ -63,6 +63,10 @@ msgstr "URL wird validiert und Domänen werden verarbeitet..."
 msgid "Logo SquidStats"
 msgstr "SquidStats-Logo"
 
+#: templates/components/navbar.html:933
+msgid "La actualización se inició correctamente. La aplicación se está reiniciando."
+msgstr "Das Update wurde erfolgreich gestartet. Die Anwendung wird neu gestartet."
+
 #: templates/index.html:43
 msgid "Ver Detalles"
 msgstr "Details anzeigen"

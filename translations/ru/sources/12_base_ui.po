@@ -61,6 +61,10 @@ msgstr "Проверка URL-адресов и обработка доменов
 msgid "Logo SquidStats"
 msgstr "Логотип SquidStats"
 
+#: templates/components/navbar.html:933
+msgid "La actualización se inició correctamente. La aplicación se está reiniciando."
+msgstr "Обновление успешно запущено. Приложение перезапускается."
+
 #: templates/index.html:43
 msgid "Ver Detalles"
 msgstr "Посмотреть подробности"
