@@ -34,10 +34,9 @@ def set_language(lang):
             referrer.netloc == request.host
             and referrer.path.startswith("/")
             and not referrer.path.startswith("//")
+            and "\\" not in referrer.path
         ):
             destination = referrer.path
-            if referrer.query:
-                destination = f"{destination}?{referrer.query}"
 
     response = make_response(redirect(destination))
     response.set_cookie(
