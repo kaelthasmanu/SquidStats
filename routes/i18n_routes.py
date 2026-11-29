@@ -3,6 +3,8 @@ Internationalization (i18n) routes.
 Provides language switching and JS translation endpoint.
 """
 
+from urllib.parse import urlsplit
+
 from flask import Blueprint, jsonify, make_response, redirect, request, session, url_for
 from flask_babel import gettext as _
 from loguru import logger
@@ -25,7 +27,19 @@ def set_language(lang):
     )
     session["lang"] = selected_lang
 
-    response = make_response(redirect(url_for("main.index")))
+    destination = url_for("main.index")
+    if request.referrer:
+        referrer = urlsplit(request.referrer)
+        if (
+            referrer.netloc == request.host
+            and referrer.path.startswith("/")
+            and not referrer.path.startswith("//")
+        ):
+            destination = referrer.path
+            if referrer.query:
+                destination = f"{destination}?{referrer.query}"
+
+    response = make_response(redirect(destination))
     response.set_cookie(
         "lang", selected_lang, max_age=365 * 24 * 60 * 60, samesite="Lax"
     )
