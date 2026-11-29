@@ -25,6 +25,10 @@ msgstr "Применить"
 msgid "Total usuarios:"
 msgstr "Общее количество пользователей:"
 
+#: templates/partials/logs.html:136
+msgid "Abrir enlace"
+msgstr "Открыть ссылку"
+
 #: templates/partials/conexiones.html:335
 #: templates/partials/graph_reports.html:77 templates/reports_pdf.html:50
 msgid "URL"
