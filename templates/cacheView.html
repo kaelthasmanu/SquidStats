@@ -1,6 +1,6 @@
 {% extends 'layouts/base.html' %}
 
-{% macro flip_card(icon, title, value, back_title, description, extra_html='')%}
+{% macro flip_card(icon, title, value, back_title, description, extra_html='', stat_id='')%}
     <div class="group w-full h-48 [perspective:1000px]">
     <div
         class="relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
@@ -9,7 +9,7 @@
         <i class="{{ icon }} text-3xl text-blue-600 mb-2"></i>
         <h3 class="text-lg font-semibold text-gray-800">{{ title }}</h3>
         {% if extra_html %} {{ extra_html | safe }} {% else %}
-        <p class="text-xl text-blue-800" data-stat="{{ title|replace(' ', '_')|lower }}">
+        <p class="text-xl text-blue-800" data-stat="{{ stat_id or title|replace(' ', '_')|lower }}">
             {{ value }}
         </p>
         {% endif %}
@@ -394,13 +394,14 @@
         setTimeout(() => element.classList.remove("value-change"), 1000);
       }
     }
+    const daysLabel = {{ _("días") | tojson }};
     function updateCacheStats(stats) {
       updateCard("entradas_almacenadas", stats.store_entries);
       updateCard("uso_de_capacidad", stats.capacity_used);
       updateCard("espacio_total", stats.fs_space_total, true);
       updateCard("espacio_usado", stats.fs_space_used, true);
       updateCard("eliminación", stats.removal_policy);
-      updateCard("edad_lru", `${stats.lru_age_days} días`);
+      updateCard("edad_lru", `${stats.lru_age_days} ${daysLabel}`);
     }
 
     // --- AÑADIDO: Carga de datos históricos desde la API con sampling optimizado ---

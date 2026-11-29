@@ -206,13 +206,15 @@
         <div
           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-[1000px] mx-auto"
         >
-          {{ flip_card(icon='fas fa-database', title='Entradas almacenadas',
-          value=cache_stats.store_entries, back_title='Entradas
-          Almacenadas', description='Número de objetos actualmente en la
-          caché de Squid.') }} {{ flip_card(icon='fas fa-chart-pie',
-          title='Uso de capacidad', value=cache_stats.capacity_used,
-          back_title='Uso de capacidad', description='Porcentaje del
-          almacenamiento de caché en uso actualmente.') }} {% if
+          {{ flip_card(icon='fas fa-database', title=_('Entradas almacenadas'),
+          value=cache_stats.store_entries, back_title=_('Entradas almacenadas'),
+          description=_('Número de objetos actualmente en la caché de Squid.'),
+          stat_id='entradas_almacenadas') }}
+          {{ flip_card(icon='fas fa-chart-pie', title=_('Uso de capacidad'),
+          value=cache_stats.capacity_used, back_title=_('Uso de capacidad'),
+          description=_('Porcentaje del almacenamiento de caché en uso actualmente.'),
+          stat_id='uso_de_capacidad') }}
+          {% if
           cache_stats.fs_space_total and cache_stats.fs_space_total > 0 %}
           {% set total_space_html %}{% if (cache_stats.fs_space_total /
           1024) < 1024 %}
@@ -224,15 +226,15 @@
             {{ (cache_stats.fs_space_total / 1024 / 1024)|round(2) }} {{ _("GB") }}
           </p>
           {% endif %}{% endset %} {{ flip_card(icon='fas fa-hdd',
-          title='Espacio total', back_title='Espacio total',
-          description='Tamaño total del disco asignado a la caché de Squid.', extra_html=total_space_html) }}
+          title=_('Espacio total'), back_title=_('Espacio total'),
+          description=_('Tamaño total del disco asignado a la caché de Squid.'), extra_html=total_space_html) }}
           {% else %}
           {% set no_space_html %}
-            <p class="text-xl text-red-600">No disponible</p>
+            <p class="text-xl text-red-600">{{ _('No disponible') }}</p>
           {% endset %}
-          {{ flip_card(icon='fas fa-hdd', title='Espacio total',
-          back_title='Espacio total', description='Tamaño total del disco
-          asignado a la caché de Squid.', extra_html=no_space_html) }}
+          {{ flip_card(icon='fas fa-hdd', title=_('Espacio total'),
+          back_title=_('Espacio total'),
+          description=_('Tamaño total del disco asignado a la caché de Squid.'), extra_html=no_space_html) }}
           {% endif %} {% set used_space_html %}{% if
           (cache_stats.fs_space_used / 1024) < 1024 %}
           <p class="text-xl text-blue-800" data-stat="espacio_usado">
@@ -243,16 +245,17 @@
             {{ (cache_stats.fs_space_used / 1024 / 1024)|round(2) }} {{ _("GB") }}
           </p>
           {% endif %}{% endset %}{{ flip_card(icon='fas fa-folder-open',
-          title='Espacio usado', back_title='Espacio usado',
-          description='Cantidad de espacio de disco ya ocupado por objetos
-          en caché.', extra_html=used_space_html) }} {{ flip_card(icon='fas
-          fa-recycle', title='Eliminación',
-          value=cache_stats.removal_policy, back_title='Política de
-          eliminación', description='Método que Squid usa para eliminar
-          objetos antiguos de la caché.') }} {{ flip_card(icon='fas
-          fa-clock', title='Edad LRU', value=cache_stats.lru_age_days ~ '
-          días', back_title='Edad LRU', description='Tiempo desde que el
-          objeto menos usado fue accedido por última vez.') }}
+          title=_('Espacio usado'), back_title=_('Espacio usado'),
+          description=_('Cantidad de espacio de disco ya ocupado por objetos en caché.'), extra_html=used_space_html) }}
+          {{ flip_card(icon='fas fa-recycle', title=_('Eliminación'),
+          value=cache_stats.removal_policy, back_title=_('Política de eliminación'),
+          description=_('Método que Squid usa para eliminar objetos antiguos de la caché.'),
+          stat_id='eliminación') }}
+          {{ flip_card(icon='fas fa-clock', title=_('Edad LRU'),
+          value=cache_stats.lru_age_days ~ ' ' ~ _('días'),
+          back_title=_('Edad LRU'),
+          description=_('Tiempo desde que el objeto menos usado fue accedido por última vez.'),
+          stat_id='edad_lru') }}
         </div>
       </div>
     </section>
