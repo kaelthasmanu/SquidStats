@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
           },
           {
             type: "line",
-            label: "Datos (MB)",
+            label: chartData.chartLabels.dataMb,
             data: payload.data || [],
             yAxisID: "data",
             borderColor: "#8B5CF6",
@@ -185,7 +185,10 @@ document.addEventListener("DOMContentLoaded", function () {
             callbacks: {
               label: function (context) {
                 const value = Number(context.raw || 0);
-                const suffix = context.dataset.yAxisID === "data" ? " MB" : "";
+                const suffix =
+                  context.dataset.yAxisID === "data"
+                    ? ` ${chartData.chartLabels.dataUnit}`
+                    : "";
                 return `${context.dataset.label}: ${value.toLocaleString(undefined, {
                   maximumFractionDigits: 2,
                 })}${suffix}`;
@@ -207,7 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
           data: {
             position: "right",
             beginAtZero: true,
-            title: { display: true, text: "Datos (MB)", color: getTextColor() },
+            title: { display: true, text: chartData.chartLabels.dataMb, color: getTextColor() },
             ticks: { color: getTextColor() },
             grid: { drawOnChartArea: false },
           },
@@ -224,7 +227,12 @@ document.addEventListener("DOMContentLoaded", function () {
     chartData.chartLabels.numberOfVisits,
     ""
   );
-  buildBarChart("usersDataChart", chartData.usersData, chartData.chartLabels.dataMb, "MB");
+  buildBarChart(
+    "usersDataChart",
+    chartData.usersData,
+    chartData.chartLabels.dataMb,
+    chartData.chartLabels.dataUnit
+  );
   buildHourlyActivityChart(chartData.hourlyActivity);
   buildPieChart("httpCodesChart", chartData.httpCodes);
   buildPieChart("countriesChart", chartData.countries);

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SquidStats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-13 06:24+0000\n"
-"PO-Revision-Date: 2026-09-13 06:24+0000\n"
+"POT-Creation-Date: 2026-11-29 01:32+0000\n"
+"PO-Revision-Date: 2026-11-29 01:32+0000\n"
 "Last-Translator: \n"
 "Language: en\n"
 "Language-Team: en <LL@li.org>\n"
@@ -159,6 +159,7 @@ msgstr "Search"
 #: templates/admin/quota.html:223 templates/admin/split_config.html:96
 #: templates/admin/users.html:21 templates/partials/conexiones.html:279
 #: templates/partials/conexiones.html:284
+#: templates/admin/captive_portal.html
 msgid "Acciones"
 msgstr "Actions"
 
@@ -200,10 +201,12 @@ msgid "Inactivo"
 msgstr "Inactive"
 
 #: routes/i18n_routes.py:54
+#: templates/admin/captive_portal.html
 msgid "Habilitado"
 msgstr "Enabled"
 
 #: routes/i18n_routes.py:55
+#: templates/admin/captive_portal.html
 msgid "Deshabilitado"
 msgstr "Disabled"
 
@@ -563,6 +566,7 @@ msgid "Tráfico"
 msgstr "Traffic"
 
 #: routes/i18n_routes.py:147 templates/partials/cache_stats.html:158
+#: templates/partials/logs_groups.html
 msgid "Hoy"
 msgstr "Today"
 
@@ -579,10 +583,12 @@ msgid "Últimos 30 días"
 msgstr "Last 30 days"
 
 #: routes/i18n_routes.py:151
+#: templates/partials/logs_groups.html
 msgid "Desde"
 msgstr "From"
 
 #: routes/i18n_routes.py:152
+#: templates/partials/logs_groups.html
 msgid "Hasta"
 msgstr "To"
 
@@ -597,6 +603,10 @@ msgstr "User activity"
 #: routes/i18n_routes.py:156
 msgid "Rango de fechas"
 msgstr "Date Range"
+
+#: routes/main_routes.py
+msgid "No disponible"
+msgstr "Not available"
 
 # SquidStats — English translations
 # Edit this file here and keep it in sync manually if desired.
@@ -825,12 +835,12 @@ msgid "Parámetro 'username' requerido."
 msgstr "Parameter 'username' required."
 
 #: routes/logs_routes.py:24
-msgid "Actividad usuarios"
-msgstr "User Activity"
+msgid "Actividad de usuarios y Grupos"
+msgstr "User and Group Activity"
 
 #: routes/logs_routes.py:26
-msgid "Analisis de la Actividad de los Usuarios"
-msgstr "User Activity Analysis"
+msgid "Analisis de la Actividad de los Usuarios y Grupos"
+msgstr "Analysis of User and Group Activity"
 
 #: routes/logs_routes.py:90
 msgid "Registros Bloqueados"
@@ -978,6 +988,79 @@ msgstr "Successfully connected to LDAP/AD server."
 #: services/ldap/ldap_service.py:190
 msgid "Usuario no encontrado."
 msgstr "User not found."
+
+#: services/ldap/ldap_config_service.py
+msgid "El identificador del grupo no es válido."
+msgstr "The group identifier is invalid."
+
+#: services/ldap/ldap_config_service.py
+msgid "No se pudieron cargar los grupos."
+msgstr "Groups could not be loaded."
+
+#: services/ldap/ldap_config_service.py
+#: templates/admin/ldap_config.html:591
+msgid "El nombre del grupo es obligatorio."
+msgstr "The group name is required."
+
+#: services/ldap/ldap_config_service.py
+msgid "El nombre del grupo no puede superar los 255 caracteres."
+msgstr "The group name cannot exceed 255 characters."
+
+#: services/ldap/ldap_config_service.py
+msgid "La descripción no puede superar los 2000 caracteres."
+msgstr "The description cannot exceed 2000 characters."
+
+#: services/ldap/ldap_config_service.py
+msgid "El origen del grupo no es válido."
+msgstr "The group source is invalid."
+
+#: services/ldap/ldap_config_service.py
+msgid "Grupo guardado."
+msgstr "Group saved."
+
+#: services/ldap/ldap_config_service.py
+msgid "Debe indicar al menos un usuario."
+msgstr "At least one user is required."
+
+#: services/ldap/ldap_config_service.py
+msgid "El nombre de usuario no puede superar los 255 caracteres."
+msgstr "The username cannot exceed 255 characters."
+
+#: services/ldap/ldap_config_service.py
+msgid "No se encontró el grupo."
+msgstr "Group not found."
+
+#: services/ldap/ldap_config_service.py
+msgid "Usuarios añadidos."
+msgstr "Users added."
+
+#: services/ldap/ldap_config_service.py
+msgid "No se pudieron añadir los usuarios al grupo."
+msgstr "Users could not be added to the group."
+
+#: services/ldap/ldap_config_service.py
+msgid "Debe indicar un usuario."
+msgstr "A user is required."
+
+#: services/ldap/ldap_config_service.py
+msgid "Usuario eliminado."
+msgstr "User removed."
+
+#: services/ldap/ldap_config_service.py
+msgid "No se pudo quitar al usuario del grupo."
+msgstr "The user could not be removed from the group."
+
+#: services/ldap/ldap_config_service.py
+msgid "Debe indicar el grupo a eliminar."
+msgstr "The group to delete is required."
+
+#: services/ldap/ldap_config_service.py
+msgid "Grupo eliminado."
+msgstr "Group deleted."
+
+#: services/ldap/ldap_config_service.py
+msgid "No se pudo eliminar el grupo."
+msgstr "The group could not be deleted."
 
 #: services/notifications/notifications.py:302
 msgid "fa-times-circle"
@@ -1821,6 +1904,7 @@ msgstr "Delete the quota for group %(group_name)s?"
 #: templates/admin/user_form.html:38 templates/admin/users.html:17
 #: templates/auth/login.html:98 templates/partials/auditoria.html:56
 #: templates/reports_pdf.html:33
+#: templates/captive_portal/login.html
 msgid "Usuario"
 msgstr "User"
 
@@ -2678,6 +2762,7 @@ msgstr "Group name"
 
 #: templates/admin/quota.html:40 templates/admin/quota.html:106
 #: templates/admin/quota.html:261 templates/admin/quota.html:279
+#: templates/partials/logs_groups.html
 msgid "Grupo"
 msgstr "Group"
 
@@ -3131,6 +3216,7 @@ msgid "Nombre de Usuario"
 msgstr "Username"
 
 #: templates/admin/user_form.html:26 templates/auth/login.html:116
+#: templates/captive_portal/login.html
 msgid "Contraseña"
 msgstr "Password"
 
@@ -3179,10 +3265,12 @@ msgid "Panel de Administración"
 msgstr "Administration Panel"
 
 #: templates/auth/login.html:108
+#: templates/captive_portal/login.html
 msgid "Ingresa tu usuario"
 msgstr "Enter your username"
 
 #: templates/auth/login.html:126
+#: templates/captive_portal/login.html
 msgid "Ingresa tu contraseña"
 msgstr "Enter your password"
 
@@ -3212,6 +3300,70 @@ msgstr "SquidStats v"
 #: templates/admin/ldap_config.html:391
 msgid "Probando…"
 msgstr "Testing..."
+
+#: templates/admin/ldap_config.html:8
+msgid "LDAP tabs"
+msgstr "LDAP tabs"
+
+#: templates/admin/base.html:135 templates/admin/ldap_config.html:3
+msgid "LDAP/AD y Grupos"
+msgstr "LDAP/AD and Groups"
+
+#: templates/admin/ldap_config.html:13
+msgid "LDAP/AD"
+msgstr "LDAP/AD"
+
+#: templates/admin/ldap_config.html:302
+msgid "Grupos administrativos"
+msgstr "Administrative groups"
+
+#: templates/admin/ldap_config.html:310
+msgid "Ej. directivos"
+msgstr "E.g. managers"
+
+#: templates/admin/ldap_config.html:313
+msgid "Opcional"
+msgstr "Optional"
+
+#: templates/admin/ldap_config.html:320
+msgid "Personalizado"
+msgstr "Custom"
+
+#: templates/admin/ldap_config.html:326
+msgid "Crear grupo"
+msgstr "Create group"
+
+#: templates/admin/ldap_config.html:339
+msgid "Todavía no hay grupos definidos."
+msgstr "No groups have been defined yet."
+
+#: templates/admin/ldap_config.html:355
+msgid "Sin descripción"
+msgstr "No description"
+
+#: templates/admin/ldap_config.html:364
+msgid "usuario1, usuario2, ..."
+msgstr "user1, user2, ..."
+
+#: templates/admin/ldap_config.html:367
+msgid "Añadir usuarios"
+msgstr "Add users"
+
+#: templates/admin/ldap_config.html:371
+msgid "usuario(s) asociado(s)"
+msgstr "associated user(s)"
+
+#: templates/admin/ldap_config.html:375
+msgid "Quitar usuario"
+msgstr "Remove user"
+
+#: templates/admin/ldap_config.html:385
+msgid "Este grupo aún no tiene usuarios asociados."
+msgstr "This group has no associated users yet."
+
+#: templates/admin/ldap_config.html:660
+msgid "¿Está seguro de que desea eliminar este grupo y todos sus usuarios asociados?"
+msgstr "Are you sure you want to delete this group and all its associated users?"
 
 #: templates/admin/ldap_config.html:388
 msgid "Sin probar"
@@ -3319,6 +3471,7 @@ msgid "Departamento"
 msgstr "Department"
 
 #: templates/admin/ldap_config.html:166
+#: templates/logsView.html
 msgid "Grupos"
 msgstr "Groups"
 
@@ -3489,6 +3642,78 @@ msgstr "Network error while saving."
 #: templates/admin/telegram_config.html:352
 msgid "Error de red al probar la conexión."
 msgstr "Network error while testing the connection."
+
+#: templates/logsView.html
+msgid "Actividad"
+msgstr "Activity"
+
+#: templates/partials/logs_groups.html
+msgid "Periodo"
+msgstr "Period"
+
+#: templates/partials/logs_groups.html
+msgid "Datos consumidos"
+msgstr "Data consumed"
+
+#: templates/partials/logs_groups.html
+msgid "Sin grupo"
+msgstr "No group"
+
+#: templates/partials/logs_groups.html
+msgid "No hay tráfico para este periodo."
+msgstr "There is no traffic for this period."
+
+#: templates/partials/logs_groups.html
+msgid "Usuarios del grupo"
+msgstr "Group users"
+
+#: templates/partials/logs_groups.html
+msgid "solicitudes"
+msgstr "requests"
+
+#: templates/partials/logs_groups.html
+msgid "No hay usuarios con tráfico."
+msgstr "There are no users with traffic."
+
+#: templates/partials/logs_groups.html
+msgid "Selecciona un grupo para ver sus usuarios."
+msgstr "Select a group to view its users."
+
+#: templates/partials/logs_groups.html
+msgid "Detalle del usuario"
+msgstr "User details"
+
+#: templates/partials/logs_groups.html
+msgid "páginas encontradas"
+msgstr "pages found"
+
+#: templates/partials/logs_groups.html
+msgid "No hay páginas accedidas."
+msgstr "No pages accessed."
+
+#: templates/partials/logs_groups.html
+msgid "Exportar PDF"
+msgstr "Export PDF"
+
+#: templates/logs_groups_pdf.html
+msgid "Reporte de grupos"
+msgstr "Groups report"
+
+#: templates/logs_groups_pdf.html
+msgid "Generado"
+msgstr "Generated"
+
+#: templates/logs_groups_pdf.html
+msgid "Resumen por grupo"
+msgstr "Summary by group"
+
+#: routes/logs_routes.py
+msgid "La exportación PDF no está disponible en este momento."
+msgstr "PDF export is not available at this time."
+
+#: routes/logs_routes.py
+msgid "Error interno generando el reporte PDF."
+msgstr "Internal error generating the PDF report."
 
 #: templates/admin/ldap_config.html:481
 msgid "El campo de búsqueda de usuario no puede estar vacío."
@@ -3745,6 +3970,7 @@ msgstr "Main panel with active connections"
 
 #: templates/admin/navbar.html:56 templates/admin/navbar.html:155
 #: templates/components/navbar.html:57 templates/components/navbar.html:170
+#: templates/captive_portal/success.html
 msgid "Inicio"
 msgstr "Home"
 
@@ -4389,6 +4615,7 @@ msgid "IPs Compartidas por Múltiples Usuarios"
 msgstr "IPs Shared by Multiple Users"
 
 #: templates/partials/graph_reports.html:122
+#: templates/admin/captive_portal.html
 msgid "IP"
 msgstr "IP"
 
@@ -4816,6 +5043,206 @@ msgstr "SquidStats Logo"
 msgid "Ver Detalles"
 msgstr "View Details"
 
+#: templates/captive_portal/login.html
+msgid "Portal cautivo de acceso a la red."
+msgstr "Captive portal for network access."
+
+#: templates/captive_portal/login.html
+msgid "Inicia sesión para acceder a Internet"
+msgstr "Sign in to access the Internet"
+
+#: templates/captive_portal/login.html
+msgid "Conectarme a Internet"
+msgstr "Connect to the Internet"
+
+#: templates/captive_portal/success.html routes/captive_portal_routes.py
+msgid "Acceso concedido"
+msgstr "Access granted"
+
+#: templates/captive_portal/success.html
+msgid "¡Ya tienes acceso a Internet!"
+msgstr "You now have Internet access!"
+
+#: templates/captive_portal/success.html
+msgid "Puedes cerrar esta ventana y continuar navegando."
+msgstr "You can close this window and continue browsing."
+
+#: templates/captive_portal/success.html
+msgid "Tiempo restante"
+msgstr "Time remaining"
+
+#: templates/captive_portal/success.html
+msgid "Vencimiento"
+msgstr "Expiration"
+
+#: templates/captive_portal/success.html
+msgid "Cerrar sesión"
+msgstr "Log out"
+
+#: templates/captive_portal/success.html
+msgid "Sesión expirada"
+msgstr "Session expired"
+
+#: routes/captive_portal_routes.py
+msgid "Acceso concedido. Ya puedes navegar."
+msgstr "Access granted. You can now browse."
+
+#: routes/captive_portal_routes.py
+msgid "Sesión cerrada."
+msgstr "Session closed."
+
+#: templates/admin/captive_portal.html
+msgid "Portal Cautivo | Admin SquidStats"
+msgstr "Captive Portal | SquidStats Admin"
+
+#: templates/admin/captive_portal.html
+msgid "Portal Cautivo"
+msgstr "Captive Portal"
+
+#: templates/admin/captive_portal.html
+msgid "Requiere que los usuarios se autentiquen contra LDAP/AD antes de navegar. Squid consulta una ACL externa que valida la sesión por dirección IP."
+msgstr "Requires users to authenticate against LDAP/AD before browsing. Squid queries an external ACL that validates the session by IP address."
+
+#: templates/admin/captive_portal.html
+msgid "El portal autentica contra el LDAP/AD configurado en \"LDAP/AD y Grupos\". Configúralo primero si aún no lo has hecho."
+msgstr "The portal authenticates against the LDAP/AD configured in \"LDAP/AD and Groups\". Configure it first if you have not already done so."
+
+#: templates/admin/captive_portal.html
+msgid "Importante:"
+msgstr "Important:"
+
+#: templates/admin/captive_portal.html
+msgid "Revisa el orden de las ACL y de todas las reglas añadidas a Squid por el portal cautivo antes de aplicar la configuración o recargar el servicio. Un orden incorrecto puede dejar el acceso bloqueado o permitir tráfico sin autenticación."
+msgstr "Review the order of the ACLs and all rules added to Squid by the captive portal before applying the configuration or reloading the service. An incorrect order can block access or allow unauthenticated traffic."
+
+#: templates/admin/captive_portal.html
+msgid "Vista previa de squid.conf"
+msgstr "squid.conf preview"
+
+#: templates/admin/captive_portal.html
+msgid "Habilitar portal cautivo"
+msgstr "Enable captive portal"
+
+#: templates/admin/captive_portal.html
+msgid "Título del portal"
+msgstr "Portal title"
+
+#: templates/admin/captive_portal.html
+msgid "URL pública del portal"
+msgstr "Public portal URL"
+
+#: templates/admin/captive_portal.html
+msgid "Dirección donde los usuarios acceden a esta aplicación. Se usa en la redirección 302 y para permitir el tráfico hacia el propio portal."
+msgstr "Address where users access this application. It is used for the 302 redirect and to allow traffic to the portal itself."
+
+#: templates/admin/captive_portal.html
+msgid "Duración de sesión"
+msgstr "Session duration"
+
+#: templates/admin/captive_portal.html
+msgid "Minutos"
+msgstr "Minutes"
+
+#: templates/admin/captive_portal.html
+msgid "Horas"
+msgstr "Hours"
+
+#: templates/admin/captive_portal.html
+msgid "Días"
+msgstr "Days"
+
+#: templates/admin/captive_portal.html
+msgid "Ejemplos: 2 horas, 72 horas o 10 días."
+msgstr "Examples: 2 hours, 72 hours, or 10 days."
+
+#: templates/admin/captive_portal.html
+msgid "TTL de la ACL (segundos)"
+msgstr "ACL TTL (seconds)"
+
+#: templates/admin/captive_portal.html
+msgid "TTL negativo de la ACL (segundos)"
+msgstr "Negative ACL TTL (seconds)"
+
+#: templates/admin/captive_portal.html
+msgid "Guardar y aplicar"
+msgstr "Save and apply"
+
+#: templates/admin/captive_portal.html
+msgid "Sesiones activas"
+msgstr "Active sessions"
+
+#: templates/admin/captive_portal.html
+msgid "Creada"
+msgstr "Created"
+
+#: templates/admin/captive_portal.html
+msgid "Expira"
+msgstr "Expires"
+
+#: templates/admin/captive_portal.html
+msgid "Revocar"
+msgstr "Revoke"
+
+#: templates/admin/captive_portal.html
+msgid "No hay sesiones activas."
+msgstr "There are no active sessions."
+
+#: routes/admin/captive_portal.py
+msgid "La URL pública debe ser una URL HTTP o HTTPS válida sin credenciales."
+msgstr "The public URL must be a valid HTTP or HTTPS URL without credentials."
+
+#: routes/admin/captive_portal.py
+msgid "El tiempo de vida de la sesión debe ser un entero positivo"
+msgstr "The session lifetime must be a positive integer"
+
+#: routes/admin/captive_portal.py
+msgid "La duración de la sesión debe ser un valor positivo y una unidad válida"
+msgstr "The session duration must be a positive value and a valid unit"
+
+#: routes/admin/captive_portal.py
+msgid "Los valores de TTL de la ACL deben ser enteros no negativos"
+msgstr "ACL TTL values must be non-negative integers"
+
+#: routes/admin/captive_portal.py
+msgid "Debes definir la URL pública del portal antes de habilitarlo"
+msgstr "You must define the public portal URL before enabling it"
+
+#: routes/admin/captive_portal.py
+msgid "Configuración guardada, pero Squid no pudo recargarse: %s"
+msgstr "Configuration saved, but Squid could not be reloaded: %s"
+
+#: services/captive_portal/session_service.py
+msgid "Dirección IP inválida"
+msgstr "Invalid IP address"
+
+#: services/captive_portal/session_service.py
+msgid "Sesión activa para %s (%s)"
+msgstr "Active session for %s (%s)"
+
+#: services/captive_portal/session_service.py
+msgid "Error al guardar la sesión"
+msgstr "Error saving the session"
+
+#: services/captive_portal/session_service.py
+msgid "No hay sesión activa para %s"
+msgstr "There is no active session for %s"
+
+#: services/captive_portal/session_service.py
+msgid "Sesión revocada para %s"
+msgstr "Session revoked for %s"
+
+#: services/captive_portal/session_service.py
+msgid "Error al revocar la sesión"
+msgstr "Error revoking the session"
+
+#: routes/captive_portal_routes.py
+msgid "Demasiados intentos fallidos. Intenta de nuevo en %s minutos."
+msgstr "Too many failed attempts. Try again in %s minutes."
+
+#: routes/captive_portal_routes.py
+msgid "Por favor, ingresa usuario y contraseña."
+msgstr "Please enter your username and password."
+
 msgid "Reporte generado exitosamente"
 msgstr "Report generated successfully"
 
@@ -5052,6 +5479,30 @@ msgstr "Swap Used"
 
 msgid "SWAP Usada: "
 msgstr "SWAP Used: "
+
+#: templates/cacheView.html
+msgid "Uso de CPU (%)"
+msgstr "CPU Usage (%)"
+
+#: templates/cacheView.html
+msgid "RAM Usada"
+msgstr "RAM Used"
+
+#: templates/cacheView.html
+msgid "RAM Usada: "
+msgstr "RAM Used: "
+
+#: templates/cacheView.html
+msgid "Subida (Mbps)"
+msgstr "Upload (Mbps)"
+
+#: templates/cacheView.html
+msgid "Bajada (Mbps)"
+msgstr "Download (Mbps)"
+
+#: templates/auditor.html
+msgid "Respuestas"
+msgstr "Responses"
 
 msgid "Instalación .deb detectada."
 msgstr "Deb package installation detected."

@@ -575,3 +575,7 @@ msgstr "User activity"
 #: routes/i18n_routes.py:156
 msgid "Rango de fechas"
 msgstr "Date Range"
+
+#: routes/main_routes.py
+msgid "No disponible"
+msgstr "Not available"

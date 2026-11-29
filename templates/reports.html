@@ -63,7 +63,8 @@
       "chartLabels": {
         "numberOfVisits": {{ _("Número de Visitas") | tojson | safe }},
         "requests": {{ _("Peticiones") | tojson | safe }},
-        "dataMb": {{ _("Datos (MB)") | tojson | safe }}
+        "dataMb": {{ _("Datos (MB)") | tojson | safe }},
+        "dataUnit": {{ _("MB") | tojson | safe }}
       },
       "usersActivity": {
         "labels": {{ metrics.top_users_by_activity | map(attribute='username') | list | tojson | safe }},
@@ -91,5 +92,5 @@
   </script>
 
   <script src="{{ url_for('static', filename='js/reports-datepicker.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/reports-charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/reports-charts.js', v=2) }}"></script>
 {% endblock scripts %}
