@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   squidstats:
     build: .
@@ -9,6 +7,13 @@ services:
     env_file:
       - .env
     volumes:
+      # Keep the source mounted for the same development workflow as the image.
       - .:/app
       - ./logs:/logs
+      # The host directories can be overridden with SQUID_CONFIG_DIR and
+      # SQUID_LOG_DIR when the host uses a different Squid layout.
+      - ${SQUID_CONFIG_DIR:-/etc/squid}:/etc/squid:rw
+      - ${SQUID_LOG_DIR:-/var/log/squid}:/var/log/squid:ro
+      # Persist SQLite data outside the container.
+      - ${DATABASE_DIR:-./SquidStats}:/opt/SquidStats:rw
     restart: unless-stopped
