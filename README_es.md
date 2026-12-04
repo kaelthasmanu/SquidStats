@@ -66,6 +66,7 @@
             <li><a href="#reenviar-logs-de-squid-desde-un-host-proxy-remoto-importante">Reenviar logs desde host remoto</a></li>
           </ul>
         </li>
+        <li><a href="#docker-compose">Docker Compose</a></li>
       </ul>
     </li>
     <li>
@@ -192,6 +193,50 @@ _Una herramienta moderna para analizar logs de Squid, proporcionando un panel f�
 ```bash
 apt install git python3 python3-pip python3-venv libmariadb-dev curl
 ```
+
+### Docker Compose
+
+Docker Compose resulta útil cuando SquidStats y Squid se ejecutan en el mismo
+host. Se necesitan Docker y el plugin de Compose. El archivo compose lee la
+configuración desde `.env`, monta los logs de la aplicación, persiste la base
+SQLite en `./SquidStats` y publica el panel web en el puerto `5000`.
+
+1. Descomprime la versión y entra en su directorio:
+
+   ```bash
+   sudo mkdir -p /opt/containers/squidstats
+   sudo tar -xf squidstats.tar -C /opt/containers/squidstats
+   cd /opt/containers/squidstats
+   ```
+
+2. Crea el directorio persistente y el archivo de entorno:
+
+   ```bash
+   mkdir -p SquidStats logs
+   cp example.env .env
+   ```
+
+   Define al menos `FIRST_PASSWORD`, `DATABASE_STRING_CONNECTION=/opt/SquidStats/squidstats.db`,
+   `SQUID_LOG=/var/log/squid/access.log`, `SQUID_CACHE_LOG=/var/log/squid/cache.log`,
+   `SQUID_CONFIG_PATH=/etc/squid/squid.conf`, `ACL_FILES_DIR=/etc/squid/squid.d`,
+   `LISTEN_HOST=0.0.0.0` y `LISTEN_PORT=5000` en `.env`.
+
+3. Construye y arranca la aplicación:
+
+   ```bash
+   docker compose build --no-cache
+   docker compose up -d
+   docker compose logs -f squidstats
+   ```
+
+   Los montajes predeterminados esperan la configuración y los logs de Squid
+   en `/etc/squid` y `/var/log/squid`. Si el host usa otras rutas, sobrescribe
+   `SQUID_CONFIG_DIR`, `SQUID_LOG_DIR` o `DATABASE_DIR` en la shell. El montaje
+   de logs de Squid es de solo lectura; el de configuración es escribible
+   únicamente porque las funciones administrativas pueden actualizarla.
+
+   Abre `http://<servidor>:5000`. Mantén `.env` privado y cambia la contraseña
+   de ejemplo antes de exponer el panel.
 
 #### 🔧 Configuración del Cache Manager (Crítico para SquidStats)
 
