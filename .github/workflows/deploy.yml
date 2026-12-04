@@ -127,3 +127,69 @@ jobs:
           docker logs squidstats-test || true
           docker stop squidstats-test || true
           exit 1
+
+  compose-deploy:
+    name: Deploy with Docker Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: deploy-check
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Prepare isolated Squid directories
+        run: |
+          mkdir -p .ci/squid .ci/squid-logs SquidStats logs
+          touch .ci/squid/squid.conf .ci/squid-logs/access.log .ci/squid-logs/cache.log
+
+      - name: Create CI environment
+        run: |
+          cat > .env <<'EOF'
+          FLASK_DEBUG=False
+          DATABASE_TYPE=SQLITE
+          DATABASE_STRING_CONNECTION=/opt/SquidStats/squidstats.db
+          SQUID_LOG=/var/log/squid/access.log
+          SQUID_CACHE_LOG=/var/log/squid/cache.log
+          SQUID_CONFIG_PATH=/etc/squid/squid.conf
+          ACL_FILES_DIR=/etc/squid/squid.d
+          LISTEN_HOST=0.0.0.0
+          LISTEN_PORT=5000
+          FIRST_PASSWORD=ci-only-password
+          EOF
+
+      - name: Validate Compose configuration
+        run: |
+          export SQUID_CONFIG_DIR="$GITHUB_WORKSPACE/.ci/squid"
+          export SQUID_LOG_DIR="$GITHUB_WORKSPACE/.ci/squid-logs"
+          export DATABASE_DIR="$GITHUB_WORKSPACE/SquidStats"
+          docker compose config --quiet
+
+      - name: Build and start the Compose deployment
+        run: |
+          export SQUID_CONFIG_DIR="$GITHUB_WORKSPACE/.ci/squid"
+          export SQUID_LOG_DIR="$GITHUB_WORKSPACE/.ci/squid-logs"
+          export DATABASE_DIR="$GITHUB_WORKSPACE/SquidStats"
+          docker compose up -d --build
+
+      - name: Verify the Compose deployment
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:5000/ >/dev/null; then
+              echo "✅ Docker Compose deployment responds on HTTP"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "❌ Docker Compose deployment did not respond on HTTP"
+          docker compose logs
+          exit 1
+
+      - name: Collect deployment logs and clean up
+        if: always()
+        run: |
+          export SQUID_CONFIG_DIR="$GITHUB_WORKSPACE/.ci/squid"
+          export SQUID_LOG_DIR="$GITHUB_WORKSPACE/.ci/squid-logs"
+          export DATABASE_DIR="$GITHUB_WORKSPACE/SquidStats"
+          docker compose logs || true
+          docker compose down --volumes --remove-orphans || true
