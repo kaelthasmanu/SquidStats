@@ -3,7 +3,7 @@ Section: web
 Priority: optional
 Maintainer: Kaelthas <kaelthasmanu@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13),
-               python3 (>= 3.11),
+               python3 (>= 3.12),
                python3-pip,
                python3-venv,
                python3-dev,
@@ -22,7 +22,7 @@ Rules-Requires-Root: no
 Package: squidstats
 Architecture: any
 Depends: ${misc:Depends},
-         python3 (>= 3.11),
+         python3 (>= 3.12),
          python3-venv,
          python3-pip,
          adduser
