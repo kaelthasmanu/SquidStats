@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.12", "3.13", "3.14"]
 
     steps:
       - uses: actions/checkout@v7
@@ -101,7 +101,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.12", "3.13", "3.14"]
 
     steps:
       - uses: actions/checkout@v7
@@ -140,15 +140,15 @@ jobs:
             echo "No tests directory found, skipping."
           fi
 
-      # - name: Upload Coverage (only 3.11)
-      #   if: matrix.python-version == '3.11'
+      # - name: Upload Coverage (only 3.12)
+      #   if: matrix.python-version == '3.12'
       #   uses: codecov/codecov-action@v4
       #   with:
       #     file: ./coverage.xml
       #     fail_ci_if_error: false
 
       # - name: Upload Coverage Artifact
-      #   if: matrix.python-version == '3.11'
+      #   if: matrix.python-version == '3.12'
       #   uses: actions/upload-artifact@v7.0.1
       #   with:
       #     name: coverage-report
@@ -169,7 +169,7 @@ jobs:
 
       - uses: actions/setup-python@v6.3.0
         with:
-          python-version: "3.11"
+          python-version: "3.12"
           cache: pip
 
       - name: Install dependencies
@@ -206,7 +206,7 @@ jobs:
 
       - uses: actions/setup-python@v6.3.0
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install validation deps
         run: pip install pyyaml
@@ -249,7 +249,7 @@ jobs:
 
       - uses: actions/setup-python@v6.3.0
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install security tools
         run: |
