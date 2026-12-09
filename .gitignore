@@ -192,6 +192,8 @@ quota_disabled
 !docs/es/kerberos.md
 !docs/en/captive_portal.md
 !docs/es/captive_portal.md
+!docs/en/remote-squid-logs.md
+!docs/es/remote-squid-logs.md
 !CONTRIBUTING.md
 !AGENTS.md
 !.github/copilot-instructions.md
