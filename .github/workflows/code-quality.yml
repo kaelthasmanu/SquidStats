@@ -27,7 +27,7 @@ jobs:
   # =========================
   quality-check:
     name: Quality Analysis
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
 
     strategy:
@@ -51,7 +51,6 @@ jobs:
           sudo apt-get install -y \
             build-essential \
             libssl-dev \
-            libicapapi-dev \
             python3-dev \
             libpq-dev
 
@@ -94,7 +93,7 @@ jobs:
   # =========================
   test-suite:
     name: Test Suite
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     needs: quality-check
 
@@ -118,7 +117,6 @@ jobs:
           sudo apt-get install -y \
             build-essential \
             libssl-dev \
-            libicapapi-dev \
             python3-dev \
             libpq-dev
 
@@ -160,7 +158,7 @@ jobs:
   # =========================
   database-check:
     name: Database Validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     needs: quality-check
 
@@ -197,7 +195,7 @@ jobs:
   # =========================
   config-validation:
     name: Configuration Validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     needs: quality-check
 
@@ -240,7 +238,7 @@ jobs:
   # =========================
   security-check:
     name: Security Scan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     needs: quality-check
 
