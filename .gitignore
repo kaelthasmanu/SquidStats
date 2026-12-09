@@ -188,6 +188,8 @@ quota_disabled
 *.md
 !README.md
 !README_es.md
+!docs/en/kerberos.md
+!docs/es/kerberos.md
 !CONTRIBUTING.md
 !AGENTS.md
 !.github/copilot-instructions.md
