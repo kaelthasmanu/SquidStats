@@ -190,6 +190,8 @@ quota_disabled
 !README_es.md
 !docs/en/kerberos.md
 !docs/es/kerberos.md
+!docs/en/captive_portal.md
+!docs/es/captive_portal.md
 !CONTRIBUTING.md
 !AGENTS.md
 !.github/copilot-instructions.md
