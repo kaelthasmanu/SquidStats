@@ -6,7 +6,7 @@ Thank you for your interest in contributing to SquidStats! This document provide
 
 ### Prerequisites
 
-- Python 3.11 or higher
+- Python 3.12 or higher
 - Git
 - A Squid proxy server (for testing)
 
