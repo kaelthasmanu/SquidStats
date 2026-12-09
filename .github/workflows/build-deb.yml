@@ -25,8 +25,6 @@ jobs:
             container: ubuntu:24.04
           - distro: ubuntu-26.04   
             container: ubuntu:26.04
-          - distro: debian-12      
-            container: debian:12
           - distro: debian-13      
             container: debian:13
 
@@ -147,6 +145,7 @@ jobs:
       # ── 5. Build the binary .deb package ────────────────────────────────
       - name: Build Debian package
         run: |
+          set -o pipefail
           chmod +x debian/rules debian/postinst debian/prerm debian/postrm
           dpkg-buildpackage -b -us -uc -rfakeroot 2>&1 | tee build.log
           echo "=== Built packages ==="
