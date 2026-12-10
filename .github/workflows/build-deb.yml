@@ -39,6 +39,7 @@ jobs:
           export DEBIAN_FRONTEND=noninteractive
           apt-get update -qq
           apt-get install -y --no-install-recommends \
+            bash \
             git ca-certificates curl
 
       # ── 1. Checkout ──────────────────────────────────────────────────────
@@ -144,8 +145,8 @@ jobs:
 
       # ── 5. Build the binary .deb package ────────────────────────────────
       - name: Build Debian package
+        shell: bash
         run: |
-          set -o pipefail
           chmod +x debian/rules debian/postinst debian/prerm debian/postrm
           dpkg-buildpackage -b -us -uc -rfakeroot 2>&1 | tee build.log
           echo "=== Built packages ==="
