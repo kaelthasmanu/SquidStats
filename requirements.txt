@@ -64,7 +64,7 @@ h11==0.16.0
     # via
     #   uvicorn
     #   wsproto
-idna==3.21
+idna==3.22
     # via requests
 iniconfig==2.3.1
     # via pytest
@@ -126,7 +126,7 @@ python-dateutil==4.0.0
     # via flask-apscheduler
 python-dotenv==1.2.4
     # via -r requirements.in
-python-engineio==4.15.2
+python-engineio==4.15.3
     # via python-socketio
 python-socketio==5.19.0
     # via flask-socketio
@@ -162,7 +162,7 @@ tzlocal==5.4.5
     # via apscheduler
 urllib3==2.8.0
     # via requests
-uvicorn==0.55.0
+uvicorn==0.56.0
     # via -r requirements.in
 weasyprint==70.0
     # via -r requirements.in
