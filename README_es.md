@@ -86,7 +86,7 @@
       </ul>
     </li>
     <li>
-      <a href="#restablecer-contraseña-olvidada-solo-localhost">Restablecer Contraseña Olvidada</a>
+      <a href="docs/es/resetting-forgotten-password.md">Restablecer Contraseña Olvidada</a>
     </li>
     <li>
       <a href="#actualizar-proyectoweb-con-script">Actualizar Proyecto</a>
@@ -628,32 +628,6 @@ NO_PROXY="localhost,127.0.0.1"
 ```
 
 Para más detalles, consulta [TELEGRAM_INTEGRATION.md](TELEGRAM_INTEGRATION.md) y [TELEGRAM_CONFIG_RELOAD.md](TELEGRAM_CONFIG_RELOAD.md).
-
-## <a href="#readme-top"><img align="right" border="0" src="https://github.com/kaelthasmanu/SquidStats/blob/main/assets/up_arrow.png" width="22" ></a>
-
-### Restablecer contraseña olvidada (solo localhost)
-
-Si olvidaste la contraseña de admin, puedes restablecerla desde el mismo servidor donde corre SquidStats (solo localhost):
-
-1) Asegúrate de que la app esté corriendo (por defecto escucha en `127.0.0.1:5000`, o el `LISTEN_PORT` que definas en `.env`).
-2) Ejecuta esto en el host de SquidStats:
-
-```bash
-curl -X POST http://127.0.0.1:5000/auth/reset-password \
-  -H "Content-Type: application/json" \
-  -d '{"username": "admin", "new_password": "NuevaClaveSegura123"}'
-```
-
-Notas:
-- Debe ejecutarse en localhost; las llamadas remotas se rechazan.
-- `new_password` debe tener al menos 8 caracteres.
-- También puedes enviar los datos como formulario si prefieres:
-  ```bash
-  curl -X POST http://127.0.0.1:5000/auth/reset-password \
-    -d "username=admin" \
-    -d "new_password=NuevaClaveSegura123"
-  ```
-
 
 #### Resetear conexiones de un cliente
 
