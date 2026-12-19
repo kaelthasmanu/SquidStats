@@ -195,6 +195,7 @@ quota_disabled
 !docs/en/remote-squid-logs.md
 !docs/es/remote-squid-logs.md
 !docs/en/resetting-forgotten-password.md
+!docs/es/resetting-forgotten-password.md
 !CONTRIBUTING.md
 !AGENTS.md
 !.github/copilot-instructions.md
