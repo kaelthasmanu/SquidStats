@@ -1,0 +1,28 @@
+#!/bin/sh
+#
+# PROVIDE: squidstats
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name=squidstats
+rcvar=squidstats_enable
+pidfile="/var/run/${name}.pid"
+command="/usr/sbin/daemon"
+
+load_rc_config "$name"
+
+: "${squidstats_enable:=NO}"
+: "${squidstats_python:=/usr/local/bin/python3.14}"
+
+start_precmd="squidstats_prestart"
+squidstats_prestart()
+{
+    cd /var/db/squidstats || return 1
+}
+
+command_args="-f -P ${pidfile} -u squidstats \
+    ${squidstats_python} /usr/local/share/squidstats/app.py"
+
+run_rc_command "$1"
