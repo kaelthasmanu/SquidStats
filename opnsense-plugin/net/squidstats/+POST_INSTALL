@@ -1,0 +1,17 @@
+#!/bin/sh
+
+if ! pw group show squidstats >/dev/null 2>&1; then
+    pw groupadd squidstats || exit 1
+fi
+
+if ! pw usershow squidstats >/dev/null 2>&1; then
+    pw useradd squidstats \
+        -g squidstats \
+        -d /var/db/squidstats \
+        -s /usr/sbin/nologin \
+        -c "SquidStats service" \
+        -w no || exit 1
+fi
+
+install -d -o squidstats -g squidstats -m 0750 \
+    /var/db/squidstats /var/log/squidstats
