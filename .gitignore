@@ -198,6 +198,8 @@ quota_disabled
 !docs/es/resetting-forgotten-password.md
 !docs/en/multi-proxy.md
 !docs/es/multi-proxy.md
+!docs/en/telegram.md
+!docs/es/telegram.md
 !CONTRIBUTING.md
 !AGENTS.md
 !.github/copilot-instructions.md
