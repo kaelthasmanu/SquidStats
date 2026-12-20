@@ -1,0 +1,6 @@
+PLUGIN_NAME=		squidstats
+PLUGIN_VERSION=		0.1
+PLUGIN_COMMENT=		Squid proxy statistics dashboard
+PLUGIN_MAINTAINER=	manuelalberto.gorrin@gmail.com
+
+.include "../../Mk/plugins.mk"
