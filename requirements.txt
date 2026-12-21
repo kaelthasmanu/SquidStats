@@ -6,7 +6,7 @@
 #
 alembic==1.20.1
     # via -r requirements.in
-apscheduler==3.11.3
+apscheduler==3.11.4
     # via flask-apscheduler
 babel==2.19.0
     # via flask-babel
