@@ -14,7 +14,7 @@ command="/usr/sbin/daemon"
 load_rc_config "$name"
 
 : "${squidstats_enable:=NO}"
-: "${squidstats_python:=/usr/local/bin/python3.14}"
+: "${squidstats_python:=/usr/local/bin/python3.13}"
 
 start_precmd="squidstats_prestart"
 squidstats_prestart()
