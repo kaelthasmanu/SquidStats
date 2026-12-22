@@ -35,6 +35,7 @@ jobs:
         with:
           release: ${{ env.FREEBSD_VERSION }}
           usesh: true
+          envs: OPNSENSE_BRANCH OPNSENSE_VERSION FREEBSD_VERSION PACKAGE_ARCH GITHUB_SHA
           prepare: |
             pkg install -y git python313
           run: |
