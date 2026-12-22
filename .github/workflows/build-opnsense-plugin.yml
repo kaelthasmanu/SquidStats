@@ -41,6 +41,8 @@ jobs:
           run: |
             set -eu
 
+            git config --global --add safe.directory "${GITHUB_WORKSPACE}"
+
             PLUGIN_SOURCE="${GITHUB_WORKSPACE}/opnsense-plugin/net/squidstats"
             OPNSENSE_PLUGINS="${HOME}/opnsense-plugins"
             BUILD_ROOT="${HOME}/squidstats-opnsense-build"
