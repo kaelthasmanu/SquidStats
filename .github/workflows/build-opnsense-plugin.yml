@@ -70,9 +70,7 @@ jobs:
               "${PLUGIN_SOURCE}/Makefile")
             test -n "${PLUGIN_VERSION}"
 
-            COMMIT_SHORT_SHA=$(git -C "${GITHUB_WORKSPACE}" \
-              rev-parse --short=12 "${GITHUB_SHA}")
-            OUTPUT="os-squidstats-${PLUGIN_VERSION}-opnsense-${OPNSENSE_VERSION}-freebsd-${FREEBSD_VERSION}-${PACKAGE_ARCH}-${COMMIT_SHORT_SHA}.pkg"
+            OUTPUT="os-squidstats-${PLUGIN_VERSION}-opnsense-${OPNSENSE_VERSION}-freebsd-${FREEBSD_VERSION}-${PACKAGE_ARCH}.pkg"
             cp "${PACKAGE}" "${BUILD_ROOT}/${OUTPUT}"
             printf "%s  %s\n" \
               "$(sha256 -q "${BUILD_ROOT}/${OUTPUT}")" \
@@ -130,6 +128,20 @@ jobs:
 
           test -n "${RELEASE_TAG}"
           echo "Uploading OPNsense package to release: ${RELEASE_TAG}"
+
+          RELEASE_ID=$(gh api \
+            "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" \
+            --jq '.id')
+          gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets" \
+            --jq '.[] | select(.name | startswith("os-squidstats-")) | .id' |
+            while IFS= read -r ASSET_ID; do
+              if [ -n "${ASSET_ID}" ]; then
+                gh api -X DELETE \
+                  "repos/${GITHUB_REPOSITORY}/releases/assets/${ASSET_ID}"
+              fi
+            done
+
           gh release upload "${RELEASE_TAG}" dist/* \
             --repo "${GITHUB_REPOSITORY}" \
             --clobber
