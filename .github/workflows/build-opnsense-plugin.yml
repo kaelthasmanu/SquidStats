@@ -78,6 +78,10 @@ jobs:
               "$(sha256 -q "${BUILD_ROOT}/${OUTPUT}")" \
               "${OUTPUT}" > "${BUILD_ROOT}/${OUTPUT}.sha256"
             pkg info -l -F "${PACKAGE}" > "${BUILD_ROOT}/${OUTPUT}.manifest"
+            grep -Fxq '/usr/local/etc/squidstats.env.sample' \
+              "${BUILD_ROOT}/${OUTPUT}.manifest"
+            grep -Fxq '/usr/local/etc/rc.d/squidstats' \
+              "${BUILD_ROOT}/${OUTPUT}.manifest"
 
             mkdir -p "${GITHUB_WORKSPACE}/dist"
             cp "${BUILD_ROOT}/${OUTPUT}" \
