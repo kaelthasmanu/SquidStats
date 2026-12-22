@@ -2,8 +2,6 @@ name: Build OPNsense SquidStats package
 
 on:
   push:
-    tags:
-      - "opnsense-v*"
   workflow_dispatch:
     inputs:
       opnsense_branch:
@@ -12,7 +10,7 @@ on:
         default: "stable/26.7"
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   OPNSENSE_BRANCH: ${{ inputs.opnsense_branch || 'stable/26.7' }}
@@ -69,7 +67,9 @@ jobs:
               "${PLUGIN_SOURCE}/Makefile")
             test -n "${PLUGIN_VERSION}"
 
-            OUTPUT="os-squidstats-${PLUGIN_VERSION}-opnsense-${OPNSENSE_VERSION}-freebsd-${FREEBSD_VERSION}-${PACKAGE_ARCH}.pkg"
+            COMMIT_SHORT_SHA=$(git -C "${GITHUB_WORKSPACE}" \
+              rev-parse --short=12 "${GITHUB_SHA}")
+            OUTPUT="os-squidstats-${PLUGIN_VERSION}-opnsense-${OPNSENSE_VERSION}-freebsd-${FREEBSD_VERSION}-${PACKAGE_ARCH}-${COMMIT_SHORT_SHA}.pkg"
             cp "${PACKAGE}" "${BUILD_ROOT}/${OUTPUT}"
             printf "%s  %s\n" \
               "$(sha256 -q "${BUILD_ROOT}/${OUTPUT}")" \
@@ -95,17 +95,8 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: squidstats-opnsense-${{ env.OPNSENSE_VERSION }}-${{ env.FREEBSD_VERSION }}-${{ env.PACKAGE_ARCH }}
+          name: squidstats-opnsense-${{ env.OPNSENSE_VERSION }}-${{ env.FREEBSD_VERSION }}-${{ env.PACKAGE_ARCH }}-${{ github.sha }}
           path: dist/*
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/opnsense-v')
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_name }}
-          name: SquidStats OPNsense ${{ env.OPNSENSE_VERSION }} - ${{ github.ref_name }}
-          prerelease: true
-          generate_release_notes: true
-          files: dist/*
