@@ -1,0 +1,7 @@
+SquidStats is the existing Flask application for Squid proxy log analysis,
+monitoring, reporting, authentication, and administration.
+
+This package installs the existing SquidStats application and its FreeBSD
+service wrapper. It does not replace the application dashboard with an
+OPNsense MVC interface and does not require Squid to be installed in order to
+install the package.

@@ -1,0 +1,111 @@
+name: Build OPNsense SquidStats package
+
+on:
+  push:
+    tags:
+      - "opnsense-v*"
+  workflow_dispatch:
+    inputs:
+      opnsense_branch:
+        description: "OPNsense plugins branch"
+        required: true
+        default: "stable/26.7"
+
+permissions:
+  contents: write
+
+env:
+  OPNSENSE_BRANCH: ${{ inputs.opnsense_branch || 'stable/26.7' }}
+  OPNSENSE_VERSION: "26.7"
+  FREEBSD_VERSION: "15.1"
+  PACKAGE_ARCH: "amd64"
+
+jobs:
+  build:
+    name: Build FreeBSD package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout SquidStats
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Build package in FreeBSD
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: ${{ env.FREEBSD_VERSION }}
+          usesh: true
+          prepare: |
+            pkg install -y git python313
+          run: |
+            set -eu
+
+            PLUGIN_SOURCE="${GITHUB_WORKSPACE}/opnsense-plugin/net/squidstats"
+            OPNSENSE_PLUGINS="${HOME}/opnsense-plugins"
+            BUILD_ROOT="${HOME}/squidstats-opnsense-build"
+
+            test -f "${PLUGIN_SOURCE}/Makefile"
+            test -f "${GITHUB_WORKSPACE}/app.py"
+
+            rm -rf "${OPNSENSE_PLUGINS}" "${BUILD_ROOT}"
+            git clone --depth 1 --branch "${OPNSENSE_BRANCH}" \
+              https://github.com/opnsense/plugins.git "${OPNSENSE_PLUGINS}"
+            mkdir -p "${OPNSENSE_PLUGINS}/net"
+            cp -R "${PLUGIN_SOURCE}" "${OPNSENSE_PLUGINS}/net/squidstats"
+
+            mkdir -p "${BUILD_ROOT}"
+            make -C "${OPNSENSE_PLUGINS}/net/squidstats" \
+              SQUIDSTATS_SOURCE="${GITHUB_WORKSPACE}" \
+              package
+
+            PACKAGE=$(find "${OPNSENSE_PLUGINS}/net/squidstats" \
+              -type f -name 'os-squidstats-*.pkg' -print -quit)
+            test -n "${PACKAGE}"
+
+            PLUGIN_VERSION=$(awk -F'[[:space:]]+' \
+              '$1 == "PLUGIN_VERSION=" { print $2; exit }' \
+              "${PLUGIN_SOURCE}/Makefile")
+            test -n "${PLUGIN_VERSION}"
+
+            OUTPUT="os-squidstats-${PLUGIN_VERSION}-opnsense-${OPNSENSE_VERSION}-freebsd-${FREEBSD_VERSION}-${PACKAGE_ARCH}.pkg"
+            cp "${PACKAGE}" "${BUILD_ROOT}/${OUTPUT}"
+            printf "%s  %s\n" \
+              "$(sha256 -q "${BUILD_ROOT}/${OUTPUT}")" \
+              "${OUTPUT}" > "${BUILD_ROOT}/${OUTPUT}.sha256"
+            pkg info -l -F "${PACKAGE}" > "${BUILD_ROOT}/${OUTPUT}.manifest"
+
+            mkdir -p "${GITHUB_WORKSPACE}/dist"
+            cp "${BUILD_ROOT}/${OUTPUT}" \
+              "${BUILD_ROOT}/${OUTPUT}.sha256" \
+              "${BUILD_ROOT}/${OUTPUT}.manifest" \
+              "${GITHUB_WORKSPACE}/dist/"
+
+      - name: Validate generated package files
+        run: |
+          set -eu
+          test -s dist/*.pkg
+          test -s dist/*.sha256
+          test -s dist/*.manifest
+          (cd dist && sha256sum -c *.sha256)
+          tar -tf dist/*.pkg >/dev/null
+          ls -lh dist
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: squidstats-opnsense-${{ env.OPNSENSE_VERSION }}-${{ env.FREEBSD_VERSION }}-${{ env.PACKAGE_ARCH }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/opnsense-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: SquidStats OPNsense ${{ env.OPNSENSE_VERSION }} - ${{ github.ref_name }}
+          prerelease: true
+          generate_release_notes: true
+          files: dist/*

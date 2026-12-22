@@ -1,0 +1,4 @@
+#!/bin/sh
+
+echo "SquidStats data and configuration were preserved in /var/db/squidstats."
+echo "SquidStats logs were preserved in /var/log/squidstats."
