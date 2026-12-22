@@ -20,6 +20,7 @@ start_precmd="squidstats_prestart"
 squidstats_prestart()
 {
     cd /var/db/squidstats || return 1
+    export PYTHONPATH="/usr/local/share/squidstats/vendor${PYTHONPATH:+:${PYTHONPATH}}"
 }
 
 command_args="-f -P ${pidfile} -u squidstats \
