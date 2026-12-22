@@ -10,7 +10,7 @@ on:
         default: "stable/26.7"
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   OPNSENSE_BRANCH: ${{ inputs.opnsense_branch || 'stable/26.7' }}
@@ -102,4 +102,25 @@ jobs:
           path: dist/*
           if-no-files-found: error
           retention-days: 30
+
+      - name: Upload package to GitHub release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+          else
+            RELEASE_TAG=$(gh release view \
+              --repo "${GITHUB_REPOSITORY}" \
+              --json tagName \
+              --jq '.tagName')
+          fi
+
+          test -n "${RELEASE_TAG}"
+          echo "Uploading OPNsense package to release: ${RELEASE_TAG}"
+          gh release upload "${RELEASE_TAG}" dist/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --clobber
 
