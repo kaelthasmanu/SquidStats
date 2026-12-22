@@ -2,6 +2,10 @@
 <?php
 
 require_once('/usr/local/etc/inc/config.inc');
+require_once('/usr/local/etc/inc/util.inc');
+require_once('/usr/local/etc/inc/system.inc');
+require_once('/usr/local/etc/inc/interfaces.inc');
+require_once('/usr/local/etc/inc/filter.inc');
 
 $marker = 'SquidStats web interface';
 $interfaces = [];
