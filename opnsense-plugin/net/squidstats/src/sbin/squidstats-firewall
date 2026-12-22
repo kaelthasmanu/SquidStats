@@ -24,8 +24,16 @@ if (!$remove) {
     }
 }
 
+$filter = $config['filter'] ?? [];
+$existingRules = is_array($filter) && isset($filter['rule'])
+    ? $filter['rule']
+    : [];
 $rules = [];
-foreach ($config['filter']['rule'] ?? [] as $rule) {
+foreach (is_array($existingRules) ? $existingRules : [] as $rule) {
+    if (!is_array($rule)) {
+        continue;
+    }
+
     if (($rule['descr'] ?? '') !== $marker) {
         $rules[] = $rule;
     }
@@ -44,6 +52,7 @@ foreach (array_keys($interfaces) as $interface) {
     ];
 }
 
+$config['filter'] = is_array($filter) ? $filter : [];
 $config['filter']['rule'] = $rules;
 write_config('Configure SquidStats LAN access');
 filter_configure();
