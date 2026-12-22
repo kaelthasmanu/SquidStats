@@ -19,6 +19,7 @@ load_rc_config "$name"
 start_precmd="squidstats_prestart"
 squidstats_prestart()
 {
+    /usr/local/bin/php /usr/local/sbin/squidstats-firewall || return 1
     cd /var/db/squidstats || return 1
     export PYTHONPATH="/usr/local/share/squidstats/vendor${PYTHONPATH:+:${PYTHONPATH}}"
 }

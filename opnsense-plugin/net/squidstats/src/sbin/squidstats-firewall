@@ -1,0 +1,49 @@
+#!/usr/local/bin/php
+<?php
+
+require_once('/usr/local/etc/inc/config.inc');
+
+$marker = 'SquidStats web interface';
+$interfaces = [];
+$remove = in_array('--remove', $argv, true);
+
+if (!$remove) {
+    foreach (['lan', 'opt'] as $prefix) {
+        foreach ($config['interfaces'] ?? [] as $name => $interface) {
+            if (
+                ($prefix === 'lan' && $name !== 'lan')
+                || ($prefix === 'opt' && !preg_match('/^opt\d+$/', $name))
+            ) {
+                continue;
+            }
+
+            if (!empty($interface['enable']) && !empty($interface['if'])) {
+                $interfaces[$name] = true;
+            }
+        }
+    }
+}
+
+$rules = [];
+foreach ($config['filter']['rule'] ?? [] as $rule) {
+    if (($rule['descr'] ?? '') !== $marker) {
+        $rules[] = $rule;
+    }
+}
+
+foreach (array_keys($interfaces) as $interface) {
+    $rules[] = [
+        'type' => 'pass',
+        'interface' => $interface,
+        'ipprotocol' => 'inet',
+        'protocol' => 'tcp',
+        'source' => ['any' => ''],
+        'destination' => ['any' => ''],
+        'destination_port' => '5000',
+        'descr' => $marker,
+    ];
+}
+
+$config['filter']['rule'] = $rules;
+write_config('Configure SquidStats LAN access');
+filter_configure();
