@@ -40,9 +40,10 @@ jobs:
             pkg install -y \
               git \
               python313 \
-              py313-bcrypt \
-              py313-cffi \
-              py313-cryptography
+              rust \
+              pkgconf \
+              libffi \
+              openssl
             if ! python3.13 -m ensurepip --upgrade; then
               fetch -o /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py
               python3.13 /tmp/get-pip.py
@@ -68,21 +69,12 @@ jobs:
 
             mkdir -p "${BUILD_ROOT}"
             mkdir -p "${VENDOR_ROOT}"
-            SITE_PACKAGES="/usr/local/lib/python3.13/site-packages"
-            find "${SITE_PACKAGES}" -maxdepth 1 \
-              \( -name 'bcrypt*' -o -name 'cffi*' \
-              -o -name 'cryptography*' -o -name '_cffi_backend*' \) \
-              -exec cp -R {} "${VENDOR_ROOT}/" \;
-
-            grep -Ev '^(bcrypt|cffi|cryptography)==' \
-              "${GITHUB_WORKSPACE}/requirements.txt" \
-              > "${BUILD_ROOT}/requirements-vendor.txt"
             python3.13 -m pip install \
               --disable-pip-version-check \
               --no-compile \
               --no-deps \
               --target "${VENDOR_ROOT}" \
-              --requirement "${BUILD_ROOT}/requirements-vendor.txt"
+              --requirement "${GITHUB_WORKSPACE}/requirements.txt"
             test -f "${VENDOR_ROOT}/flask/__init__.py"
 
             make -C "${OPNSENSE_PLUGINS}/net/squidstats" \
