@@ -44,7 +44,8 @@ jobs:
               pkgconf \
               libffi \
               openssl \
-              postgresql16-client
+              postgresql16-client \
+              jpeg-turbo
             if ! python3.13 -m ensurepip --upgrade; then
               fetch -o /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py
               python3.13 /tmp/get-pip.py
