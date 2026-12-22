@@ -4,4 +4,6 @@ if service squidstats onestatus >/dev/null 2>&1; then
     service squidstats stop || exit 1
 fi
 
+/usr/local/bin/php /usr/local/sbin/squidstats-firewall --remove || exit 1
+
 sysrc -x squidstats_enable || exit 1

@@ -21,6 +21,8 @@ if [ ! -f /var/db/squidstats/.env ]; then
         /usr/local/etc/squidstats.env.sample /var/db/squidstats/.env
 fi
 
+/usr/local/bin/php /usr/local/sbin/squidstats-firewall || exit 1
+
 sysrc squidstats_enable=YES || exit 1
 
 if ! service squidstats onestatus >/dev/null 2>&1; then
