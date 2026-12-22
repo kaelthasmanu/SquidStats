@@ -15,3 +15,8 @@ fi
 
 install -d -o squidstats -g squidstats -m 0750 \
     /var/db/squidstats /var/log/squidstats
+
+if [ ! -f /var/db/squidstats/.env ]; then
+    install -o squidstats -g squidstats -m 0600 \
+        /usr/local/etc/squidstats.env.sample /var/db/squidstats/.env
+fi
