@@ -1,5 +1,5 @@
 SQUIDSTATS_SOURCE?=	${.CURDIR}/../../../../
-APP_DEST=		${DESTDIR}${LOCALBASE}/share/squidstats
+APP_DEST=		${DESTDIR}/usr/local/share/squidstats
 SQUIDSTATS_VENDOR?=
 VENDOR_DEST=		${APP_DEST}/vendor
 APP_FILES=		app.py config.py manage_db.py alembic.ini babel.cfg \
