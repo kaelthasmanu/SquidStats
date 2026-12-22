@@ -6,7 +6,7 @@
 #
 alembic==1.20.1
     # via -r requirements.in
-apscheduler==3.11.3
+apscheduler==3.11.4
     # via flask-apscheduler
 babel==2.19.0
     # via flask-babel
@@ -138,7 +138,7 @@ requests==2.34.2
     # via -r requirements.in
 rsa==4.9.1
     # via telethon
-simple-websocket==1.1.0
+simple-websocket==1.2.1
     # via python-engineio
 sqlalchemy==2.1.10
     # via
