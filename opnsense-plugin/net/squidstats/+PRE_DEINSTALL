@@ -3,3 +3,5 @@
 if service squidstats onestatus >/dev/null 2>&1; then
     service squidstats stop || exit 1
 fi
+
+sysrc -x squidstats_enable || exit 1

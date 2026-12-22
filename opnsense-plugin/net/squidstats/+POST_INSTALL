@@ -20,3 +20,9 @@ if [ ! -f /var/db/squidstats/.env ]; then
     install -o squidstats -g squidstats -m 0600 \
         /usr/local/etc/squidstats.env.sample /var/db/squidstats/.env
 fi
+
+sysrc squidstats_enable=YES || exit 1
+
+if ! service squidstats onestatus >/dev/null 2>&1; then
+    service squidstats start || exit 1
+fi
