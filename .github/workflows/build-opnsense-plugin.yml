@@ -170,7 +170,7 @@ jobs:
               fi
             done
 
-          gh release upload "${RELEASE_TAG}" dist/* \
+          gh release upload "${RELEASE_TAG}" dist/*.pkg \
             --repo "${GITHUB_REPOSITORY}" \
             --clobber
 
