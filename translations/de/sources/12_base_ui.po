@@ -918,3 +918,12 @@ msgstr "Um zu aktualisieren, laden Sie die neueste Version herunter und installi
 
 msgid "Esta instalación fue realizada con un paquete .deb y no puede actualizarse desde aquí. Para actualizar, descargue e instale la última versión desde GitHub Releases: https://github.com/kaelthasmanu/SquidStats/releases/latest"
 msgstr "This installation was done with a .deb package and cannot be updated from here. Um zu aktualisieren, laden Sie die neueste Version herunter und installieren Sie sie von GitHub Releases: https://github.com/kaelthasmanu/SquidStats/releases/latest"
+
+msgid "Tema"
+msgstr "Design"
+
+msgid "Claro"
+msgstr "Hell"
+
+msgid "Oscuro"
+msgstr "Dunkel"
