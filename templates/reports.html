@@ -55,6 +55,7 @@
 
 {% block scripts %}
   <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/theme-charts.js') }}"></script>
   <script src="{{ url_for('static', filename='js/chartjs-plugin-datalabels.js') }}"></script>
   {# Chart data injected as JSON so inline Jinja expressions are evaluated server-side
      and all JS behaviour lives in the external reports-charts.js file. #}
@@ -92,5 +93,5 @@
   </script>
 
   <script src="{{ url_for('static', filename='js/reports-datepicker.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/reports-charts.js', v=2) }}"></script>
+  <script src="{{ url_for('static', filename='js/reports-charts.js', v=3) }}"></script>
 {% endblock scripts %}

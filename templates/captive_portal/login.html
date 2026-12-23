@@ -1,3 +1,4 @@
+{% from 'components/theme_switch.html' import theme_segmented -%}
 <!DOCTYPE html>
 <html lang="{{ get_locale() }}">
 <head>
@@ -7,6 +8,7 @@
     <meta name="description" content="{{ _('Portal cautivo de acceso a la red.') }}">
     <title>{{ settings.portal_title }}</title>
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon"/>
+    {% include 'components/theme_head.html' %}
     <script src="{{ url_for('static', filename='src/tailwind.min.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='all.min.css') }}">
     <style>
@@ -20,6 +22,7 @@
     </style>
 </head>
 <body class="login-bg min-h-screen flex items-center justify-center p-4">
+    {{ theme_segmented(show_labels=False, extra_class='fixed top-4 right-4 z-20') }}
     <div class="glass-card rounded-2xl shadow-2xl w-full max-w-md p-8 relative z-10">
         <div class="text-center mb-8">
             <div class="inline-flex items-center justify-center w-20 h-20 mb-4">

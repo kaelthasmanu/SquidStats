@@ -1,3 +1,4 @@
+{% from 'components/theme_switch.html' import theme_trigger_icon, theme_menu_options -%}
 <!DOCTYPE html>
 <html lang="{{ get_locale() }}">
 <head>
@@ -7,6 +8,7 @@
     <meta name="description" content="{{ _('Administración y configuración del servidor proxy Squid.') }}">
     <title>{% block title %}{{ _("Administrador Squid Proxy") }}{% endblock %}</title>
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon"/>
+    {% include 'components/theme_head.html' %}
     <script src="{{ url_for('static', filename='src/tailwind.min.js') }}"></script>
     <script src="{{ url_for('static', filename='src/alpine.min.js') }}" defer></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='all.min.css') }}">
@@ -40,6 +42,14 @@
                         <i class="fas fa-power-off mr-2"></i>
                         <span class="hidden sm:inline">{{ _("Reiniciar") }}</span>
                     </button>
+                    <div class="relative hidden lg:block" x-data="{ themeOpen: false }">
+                        <button type="button" @click="themeOpen = !themeOpen" @click.outside="themeOpen = false" @keydown.escape.window="themeOpen = false" :aria-expanded="themeOpen" title="{{ _("Tema") }}" aria-label="{{ _("Tema") }}" class="flex items-center text-white bg-blue-800 bg-opacity-60 hover:bg-blue-700 px-4 py-2 rounded-lg shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                            {{ theme_trigger_icon() }}
+                        </button>
+                        <div x-show="themeOpen" x-transition @click="themeOpen = false" class="absolute right-0 mt-2 w-44 bg-white rounded-lg shadow-xl border border-gray-200 z-50 overflow-hidden" style="display: none;">
+                            {{ theme_menu_options() }}
+                        </div>
+                    </div>
                     <div class="relative" x-data="{ langOpen: false }">
                         <button @click="langOpen = !langOpen" @click.outside="langOpen = false" title="{{ _("Idioma") }}" class="flex items-center space-x-2 text-white bg-blue-800 bg-opacity-60 hover:bg-blue-700 px-4 py-2 rounded-lg shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-300">
                             <i class="fas fa-globe"></i>
@@ -93,6 +103,9 @@
                                     <i class="fas fa-cog mr-3 text-gray-400"></i>
                                     {{ _("Configuración") }}
                                 </a>
+                                <div class="lg:hidden border-t border-gray-200 mt-1 pt-1">
+                                    {{ theme_menu_options() }}
+                                </div>
                                 <div class="border-t border-gray-200 my-1"></div>
                                 <a href="{{ url_for('auth.logout') }}" class="flex items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors">
                                     <i class="fas fa-sign-out-alt mr-3"></i>

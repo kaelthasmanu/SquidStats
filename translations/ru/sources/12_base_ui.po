@@ -814,3 +814,12 @@ msgstr "Чтобы обновить программу, загрузите и у
 
 msgid "Esta instalación fue realizada con un paquete .deb y no puede actualizarse desde aquí. Para actualizar, descargue e instale la última versión desde GitHub Releases: https://github.com/kaelthasmanu/SquidStats/releases/latest"
 msgstr "Эта программа была установлена с помощью пакета .deb и не может быть обновлена отсюда. Для обновления загрузите и установите последнюю версию с GitHub Releases: https://github.com/kaelthasmanu/SquidStats/releases/latest"
+
+msgid "Tema"
+msgstr "Тема"
+
+msgid "Claro"
+msgstr "Светлая"
+
+msgid "Oscuro"
+msgstr "Тёмная"
