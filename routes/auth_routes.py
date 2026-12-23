@@ -182,13 +182,12 @@ def reset_password():
       -H "Content-Type: application/json" \
       -d '{"username": "admin", "new_password": "newpassword123"}'
     """
-    # Check if request is from localhost
-    client_ip = request.headers.get("X-Forwarded-For", request.remote_addr)
-    if client_ip:
-        client_ip = client_ip.split(",")[0].strip()
-
-    # Allow only localhost connections
-    if client_ip not in ["127.0.0.1", "::1", "localhost"]:
+    # Require a direct loopback peer and reject forwarded requests because
+    # forwarding headers are not trustworthy without an explicit proxy setup.
+    if request.remote_addr not in ("127.0.0.1", "::1") or any(
+        header in request.headers
+        for header in ("X-Forwarded-For", "X-Real-IP", "Forwarded")
+    ):
         logger.warning("Password reset attempt from unauthorized IP")
         return {
             "error": _(
