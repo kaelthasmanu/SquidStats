@@ -5,9 +5,7 @@ from unittest.mock import patch
 
 def test_reset_password_rejects_spoofed_xff_from_remote_ip(client):
     """A remote peer cannot impersonate localhost through X-Forwarded-For."""
-    with patch(
-        "routes.auth_routes.AuthService.update_user_password"
-    ) as mock_update:
+    with patch("routes.auth_routes.AuthService.update_user_password") as mock_update:
         response = client.post(
             "/auth/reset-password",
             json={"username": "admin", "new_password": "newpassword123"},
@@ -21,9 +19,7 @@ def test_reset_password_rejects_spoofed_xff_from_remote_ip(client):
 
 def test_reset_password_rejects_forwarded_request_via_local_proxy(client):
     """A local proxy cannot authorize the reset with forwarding headers."""
-    with patch(
-        "routes.auth_routes.AuthService.update_user_password"
-    ) as mock_update:
+    with patch("routes.auth_routes.AuthService.update_user_password") as mock_update:
         response = client.post(
             "/auth/reset-password",
             json={"username": "admin", "new_password": "newpassword123"},
