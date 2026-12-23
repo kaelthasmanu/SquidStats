@@ -110,7 +110,7 @@ pycparser==3.12
     # via cffi
 pydyf==0.13.0
     # via weasyprint
-pygments==2.21.0
+pygments==2.21.1
     # via pytest
 pyjwt==2.15.1
     # via -r requirements.in
@@ -138,7 +138,7 @@ requests==2.34.2
     # via -r requirements.in
 rsa==4.9.1
     # via telethon
-simple-websocket==1.2.1
+simple-websocket==1.2.2
     # via python-engineio
 sqlalchemy==2.1.10
     # via
