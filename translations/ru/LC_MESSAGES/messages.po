@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SquidStats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:32+0000\n"
-"PO-Revision-Date: 2026-11-29 01:32+0000\n"
+"POT-Creation-Date: 2026-12-23 19:55+0000\n"
+"PO-Revision-Date: 2026-12-23 19:55+0000\n"
 "Last-Translator: \n"
 "Language: ru\n"
 "Language-Team: ru <LL@li.org>\n"
@@ -3893,6 +3893,10 @@ msgstr "Статистика"
 msgid "Actividad y logs de usuarios"
 msgstr "Активность и журналы пользователей"
 
+#: templates/components/navbar.html:63
+msgid "Actividad y logs de usuarios y grupos"
+msgstr "Активность и журналы пользователей и групп"
+
 #: templates/admin/navbar.html:66 templates/components/navbar.html:67
 msgid "Reportes y gráficas avanzadas"
 msgstr "Расширенные отчеты и графики"
@@ -3932,6 +3936,14 @@ msgstr "Обновление пакетов и настроек Squid"
 msgid "Actualizar aplicación web SquidStats"
 msgstr "Обновить веб-приложение SquidStats"
 
+#: templates/components/navbar.html:652
+msgid "Nueva versión de Squid disponible:"
+msgstr "Доступна новая версия Squid:"
+
+#: templates/components/navbar.html:653
+msgid "Nueva versión de SquidStats disponible:"
+msgstr "Доступна новая версия SquidStats:"
+
 #: templates/admin/navbar.html:131 templates/admin/navbar.html:189
 #: templates/components/navbar.html:130 templates/components/navbar.html:208
 msgid "Web"
@@ -3959,6 +3971,10 @@ msgstr "Применить"
 #: templates/partials/black_list.html:23 templates/reports_pdf.html:24
 msgid "Total usuarios:"
 msgstr "Общее количество пользователей:"
+
+#: templates/partials/logs.html:136
+msgid "Abrir enlace"
+msgstr "Открыть ссылку"
 
 #: templates/partials/conexiones.html:335
 #: templates/partials/graph_reports.html:77 templates/reports_pdf.html:50
@@ -4255,6 +4271,48 @@ msgstr "24 часа"
 #: templates/partials/cache_stats.html:203
 msgid "Estadísticas de Caché"
 msgstr "Статистика кэша"
+
+msgid "Entradas almacenadas"
+msgstr "Сохраненные записи"
+
+msgid "Número de objetos actualmente en la caché de Squid."
+msgstr "Количество объектов, которые в данный момент находятся в кэше Squid."
+
+msgid "Uso de capacidad"
+msgstr "Использование емкости"
+
+msgid "Porcentaje del almacenamiento de caché en uso actualmente."
+msgstr "Процент используемого в данный момент пространства кэша."
+
+msgid "Espacio total"
+msgstr "Общий объем"
+
+msgid "Tamaño total del disco asignado a la caché de Squid."
+msgstr "Общий объем дискового пространства, выделенного для кэша Squid."
+
+msgid "Espacio usado"
+msgstr "Используемое пространство"
+
+msgid "Cantidad de espacio de disco ya ocupado por objetos en caché."
+msgstr "Объем дискового пространства, уже занятого объектами в кэше."
+
+msgid "Eliminación"
+msgstr "Удаление"
+
+msgid "Política de eliminación"
+msgstr "Политика удаления"
+
+msgid "Método que Squid usa para eliminar objetos antiguos de la caché."
+msgstr "Метод, который Squid использует для удаления старых объектов из кэша."
+
+msgid "Edad LRU"
+msgstr "Возраст LRU"
+
+msgid "Tiempo desde que el objeto menos usado fue accedido por última vez."
+msgstr "Время с момента последнего обращения к объекту, который использовался реже всего."
+
+msgid "días"
+msgstr "дней"
 
 #: templates/partials/cache_stats.html:220
 #: templates/partials/cache_stats.html:237
@@ -4909,6 +4967,10 @@ msgstr "Проверка URL-адресов и обработка доменов
 msgid "Logo SquidStats"
 msgstr "Логотип SquidStats"
 
+#: templates/components/navbar.html:933
+msgid "La actualización se inició correctamente. La aplicación se está reiniciando."
+msgstr "Обновление успешно запущено. Приложение перезапускается."
+
 #: templates/index.html:43
 msgid "Ver Detalles"
 msgstr "Посмотреть подробности"
@@ -5348,8 +5410,8 @@ msgid "SWAP Usada: "
 msgstr "Подержанный SWAP: "
 
 #: templates/cacheView.html
-msgid "Uso de CPU (%)"
-msgstr "Использование процессора (%)"
+msgid "Uso de CPU"
+msgstr "Использование процессора"
 
 #: templates/cacheView.html
 msgid "RAM Usada"
@@ -5382,6 +5444,15 @@ msgstr "Чтобы обновить программу, загрузите и у
 
 msgid "Esta instalación fue realizada con un paquete .deb y no puede actualizarse desde aquí. Para actualizar, descargue e instale la última versión desde GitHub Releases: https://github.com/kaelthasmanu/SquidStats/releases/latest"
 msgstr "Эта программа была установлена с помощью пакета .deb и не может быть обновлена отсюда. Для обновления загрузите и установите последнюю версию с GitHub Releases: https://github.com/kaelthasmanu/SquidStats/releases/latest"
+
+msgid "Tema"
+msgstr "Тема"
+
+msgid "Claro"
+msgstr "Светлая"
+
+msgid "Oscuro"
+msgstr "Тёмная"
 
 #~ msgid "0\" x-text=\"integrityResult.error_count + ' error(es) detectado(s)'\">"
 #~ msgstr ""
