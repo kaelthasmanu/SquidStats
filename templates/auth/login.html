@@ -1,3 +1,4 @@
+{% from 'components/theme_switch.html' import theme_segmented -%}
 <!DOCTYPE html>
 <html lang="{{ get_locale() }}">
 <head>
@@ -7,6 +8,7 @@
     <meta name="description" content="{{ _('Acceso seguro al panel de administración de SquidStats.') }}">
     <title>{{ _("Login - SquidStats Admin") }}</title>
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon"/>
+    {% include 'components/theme_head.html' %}
     <script src="{{ url_for('static', filename='src/tailwind.min.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='all.min.css') }}">
     <style>
@@ -43,6 +45,7 @@
     </style>
 </head>
 <body class="login-bg min-h-screen flex items-center justify-center p-4">
+    {{ theme_segmented(show_labels=False, extra_class='fixed top-4 right-4 z-20') }}
     <!-- Background decoration -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
         <div class="absolute -top-40 -right-40 w-80 h-80 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-30 float-animation"></div>

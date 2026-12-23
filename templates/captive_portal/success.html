@@ -1,3 +1,4 @@
+{% from 'components/theme_switch.html' import theme_segmented -%}
 <!DOCTYPE html>
 <html lang="{{ get_locale() }}">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ _("Acceso concedido") }}</title>
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon"/>
+    {% include 'components/theme_head.html' %}
     <script src="{{ url_for('static', filename='src/tailwind.min.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='all.min.css') }}">
     <style>
@@ -14,6 +16,7 @@
     </style>
 </head>
 <body class="login-bg min-h-screen flex items-center justify-center p-4">
+    {{ theme_segmented(show_labels=False, extra_class='fixed top-4 right-4 z-20') }}
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 text-center">
         <i class="fas fa-check-circle text-6xl text-green-500 mb-4"></i>
         <h1 class="text-2xl font-bold text-gray-800 mb-2">{{ _("¡Ya tienes acceso a Internet!") }}</h1>

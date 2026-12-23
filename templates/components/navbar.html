@@ -1,3 +1,4 @@
+{% from 'components/theme_switch.html' import theme_trigger_icon, theme_menu_options, theme_segmented -%}
 <nav class="top-0 left-0 right-0 z-[1000] fixed w-full bg-gradient-to-br from-blue-800 to-blue-900 shadow-lg border-b border-white/10 backdrop-blur-md transition-transform duration-300" x-data="{ mobileMenuOpen: false }">
   <!-- UNIFIED CONTAINER WITH THE REST -->
   <div class="w-full px-4 sm:px-6 lg:px-8">
@@ -51,37 +52,37 @@
         </button>
       </div>
       <!-- Navigation Links - Desktop -->
-      <div class="hidden lg:flex items-center gap-2 lg:ml-10">
-        <a href="/" class="flex items-center gap-2 px-4 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Panel principal con conexiones activas") }}">
-          <i class="fas fa-home text-base"></i>
+      <div class="hidden lg:flex items-center gap-1 lg:ml-4">
+        <a href="/" class="flex items-center gap-2 px-2 xl:px-2.5 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Panel principal con conexiones activas") }}">
+          <i class="fas fa-home text-base hidden xl:inline-block"></i>
           <span class="font-medium">{{ _("Inicio") }}</span>
         </a>
-        <a href="/stats" class="flex items-center gap-2 px-4 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Estadísticas de rendimiento del cache") }}">
-          <i class="fas fa-chart-bar text-base"></i>
+        <a href="/stats" class="flex items-center gap-2 px-2 xl:px-2.5 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Estadísticas de rendimiento del cache") }}">
+          <i class="fas fa-chart-bar text-base hidden xl:inline-block"></i>
           <span class="font-medium">{{ _("Estadísticas") }}</span>
         </a>
-        <a href="/logs" class="flex items-center gap-2 px-4 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Actividad y logs de usuarios y grupos") }}">
-          <i class="fas fa-user-friends text-base"></i>
+        <a href="/logs" class="flex items-center gap-2 px-2 xl:px-2.5 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Actividad y logs de usuarios y grupos") }}">
+          <i class="fas fa-user-friends text-base hidden xl:inline-block"></i>
           <span class="font-medium">{{ _("Usuarios") }}</span>
         </a>
-        <a href="/reports" class="flex items-center gap-2 px-4 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Reportes y gráficas avanzadas") }}">
-          <i class="fas fa-chart-simple text-base"></i>
+        <a href="/reports" class="flex items-center gap-2 px-2 xl:px-2.5 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Reportes y gráficas avanzadas") }}">
+          <i class="fas fa-chart-simple text-base hidden xl:inline-block"></i>
           <span class="font-medium">{{ _("Reportes") }}</span>
         </a>
-        <a href="/blacklist" data-nav-loading="true" class="flex items-center gap-2 px-4 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Sitios bloqueados y actividad restringida") }}">
-          <i class="fas fa-ban text-base"></i>
+        <a href="/blacklist" data-nav-loading="true" class="flex items-center gap-2 px-2 xl:px-2.5 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Sitios bloqueados y actividad restringida") }}">
+          <i class="fas fa-ban text-base hidden xl:inline-block"></i>
           <span class="font-medium">{{ _("Blacklist") }}</span>
         </a>
-        <a href="/auditoria" class="flex items-center gap-2 px-4 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Auditoría de actividad por usuario y fecha") }}">
-          <i class="fas fa-magnifying-glass text-base"></i>
+        <a href="/auditoria" class="flex items-center gap-2 px-2 xl:px-2.5 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Auditoría de actividad por usuario y fecha") }}">
+          <i class="fas fa-magnifying-glass text-base hidden xl:inline-block"></i>
           <span class="font-medium">{{ _("Auditoría") }}</span>
         </a>
       </div>
       <!-- Desktop Notifications -->
-      <div class="hidden lg:flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-1 xl:gap-2">
         <div class="relative" x-data="{ open: false }">
           <!-- Desktop Notifications Button -->
-          <button type="button" aria-label="{{ _('Notificaciones') }}" @click="open = !open" class="flex items-center gap-2 px-4 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Notificaciones") }}">
+          <button type="button" aria-label="{{ _('Notificaciones') }}" @click="open = !open" class="flex items-center gap-2 px-2.5 xl:px-4 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 relative hover:text-white hover:bg-white/10 hover:-translate-y-0.5" data-tooltip="{{ _("Notificaciones") }}">
             <i class="fas fa-bell"></i>
             <span class="notification-badge absolute -top-2 -right-2 flex items-center justify-center w-5 h-5 bg-gradient-to-r from-red-500 to-red-600 text-white text-xs font-semibold rounded-full border-2 border-white shadow-lg hidden">0</span>
           </button>
@@ -114,14 +115,14 @@
           </div>
         </div>
         <!-- Action Buttons - Desktop -->
-        <div class="flex items-center gap-3">
-          <a href="/admin" class="action-btn flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow hover:from-blue-700 hover:to-blue-600 hover:-translate-y-0.5 transition-all duration-300" data-tooltip="{{ _("Panel de administración del sistema") }}">
+        <div class="flex items-center gap-1 xl:gap-2">
+          <a href="/admin" class="action-btn flex items-center gap-2 px-2.5 xl:px-4 py-2 rounded-lg font-semibold text-sm bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow hover:from-blue-700 hover:to-blue-600 hover:-translate-y-0.5 transition-all duration-300" data-tooltip="{{ _("Panel de administración del sistema") }}">
             <i class="fas fa-cog"></i>
             <span>{{ _("Admin") }}</span>
           </a>
 
           <div class="update-btn-wrapper relative inline-block group">
-            <button onclick="confirmSquidUpdate()" id="squid-update-btn" class="action-btn update-btn relative flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm bg-gradient-to-r from-emerald-600 to-emerald-400 text-white shadow hover:from-emerald-700 hover:to-emerald-600 hover:-translate-y-0.5 transition-all duration-300" data-base-tooltip="{{ _("Actualizar paquetes y configuración de Squid") }}">
+            <button onclick="confirmSquidUpdate()" id="squid-update-btn" class="action-btn update-btn relative flex items-center gap-2 px-2.5 xl:px-4 py-2 rounded-lg font-semibold text-sm bg-gradient-to-r from-emerald-600 to-emerald-400 text-white shadow hover:from-emerald-700 hover:to-emerald-600 hover:-translate-y-0.5 transition-all duration-300" data-base-tooltip="{{ _("Actualizar paquetes y configuración de Squid") }}">
               <span id="squid-update-badge" class="update-badge update-badge--squid hidden">1</span>
               <i id="squid-update-icon" class="fas fa-sync-alt"></i>
               <span id="squid-update-label" data-loading-label="{{ _('Actualizando...') }}">{{ _("Squid") }}</span>
@@ -130,7 +131,7 @@
           </div>
 
           <div class="update-btn-wrapper relative inline-block group">
-            <button onclick="confirmWebUpdate()" id="web-update-btn" class="action-btn update-btn relative flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm bg-gradient-to-r from-purple-600 to-purple-400 text-white shadow hover:from-purple-700 hover:to-purple-600 hover:-translate-y-0.5 transition-all duration-300" data-base-tooltip="{{ _("Actualizar aplicación web SquidStats") }}">
+            <button onclick="confirmWebUpdate()" id="web-update-btn" class="action-btn update-btn relative flex items-center gap-2 px-2.5 xl:px-4 py-2 rounded-lg font-semibold text-sm bg-gradient-to-r from-purple-600 to-purple-400 text-white shadow hover:from-purple-700 hover:to-purple-600 hover:-translate-y-0.5 transition-all duration-300" data-base-tooltip="{{ _("Actualizar aplicación web SquidStats") }}">
               <span id="web-update-badge" class="update-badge update-badge--web hidden">1</span>
               <i id="web-update-icon" class="fas fa-cloud-download-alt"></i>
               <span id="web-update-label" data-loading-label="{{ _('Actualizando...') }}">{{ _("Web") }}</span>
@@ -138,9 +139,19 @@
             <div id="web-update-tooltip" class="update-tooltip"></div>
           </div>
 
+          <!-- Theme Switcher -->
+          <div class="relative" x-data="{ themeOpen: false }">
+            <button type="button" @click="themeOpen = !themeOpen" @click.outside="themeOpen = false" @keydown.escape.window="themeOpen = false" :aria-expanded="themeOpen" class="flex items-center px-2 xl:px-3 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 hover:text-white hover:bg-white/10" aria-label="{{ _('Tema') }}" data-tooltip="{{ _('Tema') }}">
+              {{ theme_trigger_icon() }}
+            </button>
+            <div x-show="themeOpen" x-transition @click="themeOpen = false" class="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-xl border border-gray-100 z-50 overflow-hidden" style="display: none;">
+              {{ theme_menu_options() }}
+            </div>
+          </div>
+
           <!-- Language Switcher -->
           <div class="relative" x-data="{ langOpen: false }">
-            <button @click="langOpen = !langOpen" @click.outside="langOpen = false" class="flex items-center gap-1 px-3 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 hover:text-white hover:bg-white/10" data-tooltip="{{ _('Idioma') }}">
+            <button @click="langOpen = !langOpen" @click.outside="langOpen = false" class="flex items-center gap-1 px-2 xl:px-3 py-2 text-gray-200 rounded-lg font-medium text-sm transition-all duration-300 hover:text-white hover:bg-white/10" data-tooltip="{{ _('Idioma') }}">
               <i class="fas fa-globe"></i>
               <span class="uppercase">{{ get_locale() }}</span>
             </button>
@@ -219,6 +230,8 @@
           </button>
         </div>
       </div>
+      <!-- Theme Switcher - Mobile -->
+      {{ theme_segmented(extra_class='mb-4') }}
       <!-- Language Switcher - Mobile -->
       <div class="flex gap-2 mb-4">
         {% for code, name in LANGUAGES.items() %}
