@@ -106,6 +106,7 @@
 
 {% block scripts %}
   <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/theme-charts.js') }}"></script>
   <script src="{{ url_for('static', filename='js/chartjs-plugin-datalabels.js') }}"></script>
   <script>
     Chart.register(ChartDataLabels);
@@ -180,6 +181,10 @@
           [index].classList.add("active");
       });
     });
+    const chartGrid = {
+      color: () =>
+        SquidTheme.isDark() ? "rgba(148, 163, 184, 0.12)" : "rgba(0, 0, 0, 0.05)",
+    };
     const chartOptions = {
       responsive: true,
       maintainAspectRatio: false,
@@ -187,8 +192,8 @@
       fill: true,
       pointRadius: 2,
       scales: {
-        x: { grid: { color: "rgba(0, 0, 0, 0.05)" } },
-        y: { beginAtZero: true, grid: { color: "rgba(0, 0, 0, 0.05)" } },
+        x: { grid: chartGrid },
+        y: { beginAtZero: true, grid: chartGrid },
       },
       plugins: { legend: { display: true }, datalabels: { display: false } },
     };

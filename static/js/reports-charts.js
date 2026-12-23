@@ -17,15 +17,17 @@ document.addEventListener("DOMContentLoaded", function () {
     "#EAB308", "#F43F5E", "#8B5CF6", "#EC4899", "#14B8A6",
   ];
 
+  // Passed to Chart.js as scriptable options, so theme-charts.js only has to
+  // call chart.update() when the theme changes.
   function getTextColor() {
     return document.documentElement.classList.contains("dark")
-      ? "#d1d5db"
+      ? "#a9b7cb"
       : "#374151";
   }
 
   function getBorderColor() {
     return document.documentElement.classList.contains("dark")
-      ? "#374151"
+      ? "#131c2e"
       : "#fff";
   }
 
@@ -71,10 +73,10 @@ document.addEventListener("DOMContentLoaded", function () {
           y: {
             beginAtZero: true,
             title: { display: true, text: label },
-            ticks: { color: getTextColor() },
+            ticks: { color: getTextColor },
           },
           x: {
-            ticks: { autoSkip: false, color: getTextColor() },
+            ticks: { autoSkip: false, color: getTextColor },
           },
         },
       },
@@ -97,7 +99,7 @@ document.addEventListener("DOMContentLoaded", function () {
           {
             data: payload.data,
             backgroundColor: colors,
-            borderColor: getBorderColor(),
+            borderColor: getBorderColor,
             borderWidth: 2,
           },
         ],
@@ -108,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
         plugins: {
           legend: {
             position: "right",
-            labels: { font: { size: 12 }, color: getTextColor() },
+            labels: { font: { size: 12 }, color: getTextColor },
           },
           tooltip: {
             callbacks: {
@@ -180,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
         maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
         plugins: {
-          legend: { labels: { color: getTextColor() } },
+          legend: { labels: { color: getTextColor } },
           tooltip: {
             callbacks: {
               label: function (context) {
@@ -199,19 +201,19 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         scales: {
           x: {
-            ticks: { autoSkip: true, maxTicksLimit: 12, color: getTextColor() },
+            ticks: { autoSkip: true, maxTicksLimit: 12, color: getTextColor },
           },
           requests: {
             position: "left",
             beginAtZero: true,
-            title: { display: true, text: chartData.chartLabels.requests, color: getTextColor() },
-            ticks: { color: getTextColor(), precision: 0 },
+            title: { display: true, text: chartData.chartLabels.requests, color: getTextColor },
+            ticks: { color: getTextColor, precision: 0 },
           },
           data: {
             position: "right",
             beginAtZero: true,
-            title: { display: true, text: chartData.chartLabels.dataMb, color: getTextColor() },
-            ticks: { color: getTextColor() },
+            title: { display: true, text: chartData.chartLabels.dataMb, color: getTextColor },
+            ticks: { color: getTextColor },
             grid: { drawOnChartArea: false },
           },
         },
@@ -278,37 +280,4 @@ document.addEventListener("DOMContentLoaded", function () {
       window.location.href = `/reports/download/pdf?date=${encodeURIComponent(isoDate)}`;
     });
   }
-
-  // ─── Dark mode observer ───────────────────────────────────────────────────
-
-  const observer = new MutationObserver(function (mutations) {
-    mutations.forEach(function (mutation) {
-      if (
-        mutation.type === "attributes" &&
-        mutation.attributeName === "class"
-      ) {
-        setTimeout(function () {
-          Chart.helpers.each(Chart.instances, function (instance) {
-            const opts = instance.config.options;
-            if (opts && opts.scales) {
-              const textColor = getTextColor();
-              Object.values(opts.scales).forEach(function (scale) {
-                if (scale.ticks) scale.ticks.color = textColor;
-                if (scale.title) scale.title.color = textColor;
-              });
-            }
-            if (opts && opts.plugins && opts.plugins.legend && opts.plugins.legend.labels) {
-              opts.plugins.legend.labels.color = getTextColor();
-            }
-            instance.update();
-          });
-        }, 100);
-      }
-    });
-  });
-
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
 });
