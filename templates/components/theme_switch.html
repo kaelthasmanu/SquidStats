@@ -1,0 +1,32 @@
+{# Theme selector building blocks. Behaviour lives in static/js/theme.js. #}
+
+{% macro theme_trigger_icon() %}
+<span class="theme-trigger-icon" aria-hidden="true">
+  <i class="fas fa-sun" data-theme-icon="light"></i>
+  <i class="fas fa-moon" data-theme-icon="dark"></i>
+  <i class="fas fa-desktop" data-theme-icon="system"></i>
+</span>
+{% endmacro %}
+
+{# Options for a dropdown menu #}
+{% macro theme_menu_options() %}
+{% for value, icon, label in [('light', 'fa-sun', _('Claro')), ('dark', 'fa-moon', _('Oscuro')), ('system', 'fa-desktop', _('Sistema'))] %}
+<button type="button" data-theme-value="{{ value }}" aria-pressed="false" class="theme-option">
+  <i class="fas {{ icon }} fa-fw" aria-hidden="true"></i>
+  <span>{{ label }}</span>
+  <i class="fas fa-check theme-option-check" aria-hidden="true"></i>
+</button>
+{% endfor %}
+{% endmacro %}
+
+{# Inline segmented control. Pass show_labels=False for the icon-only version #}
+{% macro theme_segmented(show_labels=True, extra_class='') %}
+<div class="theme-segmented {{ extra_class }}" role="group" aria-label="{{ _('Tema') }}">
+  {% for value, icon, label in [('light', 'fa-sun', _('Claro')), ('dark', 'fa-moon', _('Oscuro')), ('system', 'fa-desktop', _('Sistema'))] %}
+  <button type="button" data-theme-value="{{ value }}" aria-pressed="false" title="{{ label }}" aria-label="{{ label }}">
+    <i class="fas {{ icon }}" aria-hidden="true"></i>
+    {% if show_labels %}<span>{{ label }}</span>{% endif %}
+  </button>
+  {% endfor %}
+</div>
+{% endmacro %}
