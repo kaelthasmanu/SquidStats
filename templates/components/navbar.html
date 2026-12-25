@@ -259,6 +259,7 @@
 <script src="{{ url_for('static', filename='js/confirm_modal.js') }}"></script>
 <script>
   const IS_DEB_INSTALL = {{ is_deb_install | tojson }};
+  const IS_ADMIN_AUTHENTICATED = {{ is_admin_authenticated | tojson }};
   // Enhanced Navbar Functionality with Real-time Notifications
   document.addEventListener("DOMContentLoaded", function () {
     // Tooltip functionality
@@ -878,6 +879,13 @@
 
   // Funciones de confirmación para actualizaciones
   function confirmSquidUpdate() {
+    if (!IS_ADMIN_AUTHENTICATED) {
+      const message = {{ _('Para ejecutar esta opción, un administrador debe estar autenticado.')|tojson }};
+      if (window.toastr) toastr.warning(message);
+      else alert(message);
+      return;
+    }
+
     showCustomConfirm(
       {{ _('¿Estás seguro de que deseas actualizar el servicio Squid? Guarda tu configuración antes de continuar, el servicio se reiniciará automáticamente.')|tojson }},
       async () => {
@@ -913,6 +921,13 @@
   }
 
   function confirmWebUpdate() {
+    if (!IS_ADMIN_AUTHENTICATED) {
+      const message = {{ _('Para ejecutar esta opción, un administrador debe estar autenticado.')|tojson }};
+      if (window.toastr) toastr.warning(message);
+      else alert(message);
+      return;
+    }
+
     if (IS_DEB_INSTALL) {
       showCustomConfirm(
         {{ _("Esta instalación fue realizada con un paquete .deb y no puede actualizarse desde aquí. Para actualizar, descargue e instale la última versión desde GitHub Releases: https://github.com/kaelthasmanu/SquidStats/releases/latest") | tojson }},
