@@ -106,6 +106,26 @@ def client(flask_app):
 
 
 @pytest.fixture()
+def login_as(client, patched_db):
+    """Create a temporary user and authenticate through the login route."""
+    from services.auth.auth_service import AuthService
+
+    def _login(role="admin"):
+        username = f"test-{secrets.token_hex(8)}"
+        password = secrets.token_urlsafe(32)
+
+        assert AuthService.create_user(username, password, role)
+        response = client.post(
+            "/auth/login",
+            data={"username": username, "password": password},
+        )
+        assert response.status_code == 302
+        return client
+
+    return _login
+
+
+@pytest.fixture()
 def tmp_squid_conf(tmp_path):
     """Create a temporary squid.conf for splitter tests."""
     conf = tmp_path / "squid.conf"
