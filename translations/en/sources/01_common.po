@@ -1,6 +1,9 @@
 # SquidStats — English translations
 # Edit this file here and keep it in sync manually if desired.
 #
+msgid "Para ejecutar esta opción, un administrador debe estar autenticado."
+msgstr "An administrator must be authenticated to perform this action."
+
 #: routes/api_routes.py:86 routes/api_routes.py:119 routes/api_routes.py:152
 #: routes/logs_routes.py:54
 msgid "Internal server error"
