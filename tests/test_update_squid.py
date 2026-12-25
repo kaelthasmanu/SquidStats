@@ -19,7 +19,7 @@ def test_update_squid_reports_missing_wget(monkeypatch):
     assert message == updateSquid.WGET_NOT_INSTALLED_MESSAGE
 
 
-def test_install_returns_missing_wget_error_as_json(client, monkeypatch):
+def test_install_returns_missing_wget_error_as_json(login_as, monkeypatch):
     """AJAX callers receive the reason instead of an invisible flash redirect."""
     monkeypatch.setattr(
         main_routes,
@@ -27,7 +27,7 @@ def test_install_returns_missing_wget_error_as_json(client, monkeypatch):
         lambda: (False, updateSquid.WGET_NOT_INSTALLED_MESSAGE),
     )
 
-    response = client.post("/install", headers={"Accept": "application/json"})
+    response = login_as().post("/install", headers={"Accept": "application/json"})
 
     assert response.status_code == 503
     assert response.get_json() == {
@@ -36,11 +36,11 @@ def test_install_returns_missing_wget_error_as_json(client, monkeypatch):
     }
 
 
-def test_install_returns_success_as_json(client, monkeypatch):
+def test_install_returns_success_as_json(login_as, monkeypatch):
     """AJAX callers get an explicit success result before the page reloads."""
     monkeypatch.setattr(main_routes, "update_squid", lambda: (True, None))
 
-    response = client.post("/install", headers={"Accept": "application/json"})
+    response = login_as().post("/install", headers={"Accept": "application/json"})
 
     assert response.status_code == 200
     assert response.get_json()["status"] == "success"
