@@ -2,6 +2,8 @@
 
 from unittest.mock import Mock
 
+import pytest
+
 from routes import main_routes
 from utils import updateSquidStats
 
@@ -63,11 +65,12 @@ def test_update_status_returns_web_update_state(client, monkeypatch):
     assert response.get_json()["web"] == web_status
 
 
-def test_update_web_redirects_with_success_flash(client, monkeypatch):
+def test_update_web_redirects_with_success_flash(login_as, monkeypatch):
     """A successful update delegates to the updater and reports success."""
     updater = Mock(return_value=True)
     monkeypatch.setattr(main_routes, "updateSquidStats", updater)
 
+    client = login_as()
     response = client.post("/update")
 
     assert response.status_code == 302
@@ -80,11 +83,12 @@ def test_update_web_redirects_with_success_flash(client, monkeypatch):
         )
 
 
-def test_update_web_redirects_with_error_flash(client, monkeypatch):
+def test_update_web_redirects_with_error_flash(login_as, monkeypatch):
     """A failed update reports an error instead of claiming success."""
     updater = Mock(return_value=False)
     monkeypatch.setattr(main_routes, "updateSquidStats", updater)
 
+    client = login_as()
     response = client.post("/update")
 
     assert response.status_code == 302
@@ -96,11 +100,12 @@ def test_update_web_redirects_with_error_flash(client, monkeypatch):
         )
 
 
-def test_update_web_handles_updater_exception(client, monkeypatch):
+def test_update_web_handles_updater_exception(login_as, monkeypatch):
     """An updater exception is converted into an error flash and redirect."""
     updater = Mock(side_effect=RuntimeError("update failed"))
     monkeypatch.setattr(main_routes, "updateSquidStats", updater)
 
+    client = login_as()
     response = client.post("/update")
 
     assert response.status_code == 302
@@ -110,6 +115,14 @@ def test_update_web_handles_updater_exception(client, monkeypatch):
             category == "error" and "Error inesperado" in message
             for category, message in session["_flashes"]
         )
+
+
+@pytest.mark.parametrize("path", ["/install", "/update"])
+def test_update_routes_reject_authenticated_non_admin(login_as, path):
+    """Both update endpoints reject authenticated users without admin role."""
+    response = login_as(role="user").post(path)
+
+    assert response.status_code == 403
 
 
 def test_check_web_update_detects_newer_release(monkeypatch):
