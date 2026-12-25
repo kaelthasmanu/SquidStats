@@ -15,6 +15,7 @@ from parsers.connections import (
 )
 from parsers.squid_info import fetch_squid_info_stats
 from routes.admin.helpers import json_error, json_success, sanitize_error_page_message
+from services.auth.auth_service import AuthService, api_admin_required
 from services.notifications.notifications import get_all_notifications
 from services.squid.fetch_data import fetch_all_squid_data
 from services.system.system_info import get_system_type
@@ -48,7 +49,12 @@ def filter_valid_users(grouped_connections):
 def inject_app_version():
     """Inject the application version into all templates"""
     version = getattr(Config, "VERSION", None) or os.getenv("VERSION", "-")
-    return {"app_version": version, "is_deb_install": is_deb_installation()}
+    user = AuthService.get_current_user()
+    return {
+        "app_version": version,
+        "is_deb_install": is_deb_installation(),
+        "is_admin_authenticated": bool(user and user.get("role") == "admin"),
+    }
 
 
 def _build_error_page(message: str, status: int = 500):
@@ -216,6 +222,7 @@ def index():
 
 
 @main_bp.route("/install", methods=["POST"])
+@api_admin_required
 def install_package():
     """Route to install/update Squid packages"""
     try:
@@ -247,6 +254,7 @@ def install_package():
 
 
 @main_bp.route("/update", methods=["POST"])
+@api_admin_required
 def update_web():
     """Route to update the web application"""
     logger.info("Received web update request")
