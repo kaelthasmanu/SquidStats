@@ -123,6 +123,7 @@
             labels:{
               boxWidth:12,
               font:{size:10},
+              color: () => Chart.defaults.color,
               generateLabels:(chart)=>{
                 const {labels,datasets}=chart.data;
                 if(!labels.length||!datasets.length) return [];

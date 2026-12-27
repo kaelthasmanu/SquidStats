@@ -40,6 +40,7 @@
   defaults.scale.grid.color = function () {
     return currentPalette().grid;
   };
+  defaults.plugins.legend.labels.color = axisText;
 
   function applyDefaults() {
     const palette = currentPalette();
