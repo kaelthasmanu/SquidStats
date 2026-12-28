@@ -196,6 +196,8 @@ quota_disabled
 !docs/es/remote-squid-logs.md
 !docs/en/resetting-forgotten-password.md
 !docs/es/resetting-forgotten-password.md
+!docs/en/resetting-client-connections.md
+!docs/es/resetting-conexiones-cliente.md
 !docs/en/multi-proxy.md
 !docs/es/multi-proxy.md
 !docs/en/telegram.md
