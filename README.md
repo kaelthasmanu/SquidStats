@@ -191,50 +191,6 @@ _A modern tool for parsing and analyzing Squid logs, providing a user-friendly d
 apt install git python3 python3-pip python3-venv libmariadb-dev curl
 ```
 
-### Docker Compose
-
-Docker Compose is useful when SquidStats and Squid run on the same host. Docker
-and the Compose plugin are required. The compose file reads configuration from
-`.env`, mounts the application logs, persists the SQLite database in
-`./SquidStats`, and exposes the web panel on port `5000`.
-
-1. Extract the release and enter its directory:
-
-   ```bash
-   sudo mkdir -p /opt/containers/squidstats
-   sudo tar -xf squidstats.tar -C /opt/containers/squidstats
-   cd /opt/containers/squidstats
-   ```
-
-2. Create the persistent database directory and environment file:
-
-   ```bash
-   mkdir -p SquidStats logs
-   cp example.env .env
-   ```
-
-   Set at least `FIRST_PASSWORD`, `DATABASE_STRING_CONNECTION=/opt/SquidStats/squidstats.db`,
-   `SQUID_LOG=/var/log/squid/access.log`, `SQUID_CACHE_LOG=/var/log/squid/cache.log`,
-   `SQUID_CONFIG_PATH=/etc/squid/squid.conf`, `ACL_FILES_DIR=/etc/squid/squid.d`,
-   `LISTEN_HOST=0.0.0.0`, and `LISTEN_PORT=5000` in `.env`.
-
-3. Build and start the application:
-
-   ```bash
-   docker compose build --no-cache
-   docker compose up -d
-   docker compose logs -f squidstats
-   ```
-
-   The default mounts expect Squid configuration and logs in `/etc/squid` and
-   `/var/log/squid`. Override `SQUID_CONFIG_DIR`, `SQUID_LOG_DIR`, or
-   `DATABASE_DIR` in the shell when the host uses different locations. The
-   Squid log mount is read-only; the configuration mount is writable only
-   because the administration features may update Squid configuration.
-
-   Open `http://<server>:5000`. Keep `.env` private and replace the example
-   password before exposing the panel.
-
 #### 🔧 Cache Manager Configuration (Critical for SquidStats)
 
 **SquidStats requires proper Cache Manager configuration to function correctly.** Please follow the [official Squid Cache Manager documentation](https://wiki.squid-cache.org/Features/CacheManager/Index) for complete setup.
@@ -380,6 +336,51 @@ squidstats --version
 If the command returns the installed version, SquidStats is ready to use.
 
 ## <a href="#readme-top"><img align="right" border="0" src="https://github.com/kaelthasmanu/SquidStats/blob/main/assets/up_arrow.png" width="22" ></a>
+
+### Docker Compose(The Way Container)
+
+Docker Compose is useful when SquidStats and Squid run on the same host. Docker
+and the Compose plugin are required. The compose file reads configuration from
+`.env`, mounts the application logs, persists the SQLite database in
+`./SquidStats`, and exposes the web panel on port `5000`.
+
+1. Extract the release and enter its directory:
+
+   ```bash
+   sudo mkdir -p /opt/containers/squidstats
+   sudo tar -xf squidstats.tar -C /opt/containers/squidstats
+   cd /opt/containers/squidstats
+   ```
+
+2. Create the persistent database directory and environment file:
+
+   ```bash
+   mkdir -p SquidStats logs
+   cp example.env .env
+   ```
+
+   Set at least `FIRST_PASSWORD`, `DATABASE_STRING_CONNECTION=/opt/SquidStats/squidstats.db`,
+   `SQUID_LOG=/var/log/squid/access.log`, `SQUID_CACHE_LOG=/var/log/squid/cache.log`,
+   `SQUID_CONFIG_PATH=/etc/squid/squid.conf`, `ACL_FILES_DIR=/etc/squid/squid.d`,
+   `LISTEN_HOST=0.0.0.0`, and `LISTEN_PORT=5000` in `.env`.
+
+3. Build and start the application:
+
+   ```bash
+   docker compose build --no-cache
+   docker compose up -d
+   docker compose logs -f squidstats
+   ```
+
+   The default mounts expect Squid configuration and logs in `/etc/squid` and
+   `/var/log/squid`. Override `SQUID_CONFIG_DIR`, `SQUID_LOG_DIR`, or
+   `DATABASE_DIR` in the shell when the host uses different locations. The
+   Squid log mount is read-only; the configuration mount is writable only
+   because the administration features may update Squid configuration.
+
+   Open `http://<server>:5000`. Keep `.env` private and replace the example
+   password before exposing the panel.
+
 
 ### Installation Manual(The hard way)
 
@@ -533,7 +534,7 @@ Warning: 🚨 The first execution may cause high CPU usage.
  sudo ./install.sh --update
 ```
 
-🕒 Run on System Startup
+### 🕒 Run on System Startup
 To ensure the application starts automatically when the system boot :
 
 1. Copy file service:
@@ -629,19 +630,20 @@ sudo rm -rf /opt/squidstats
 ## Contributing
 
 1. Fork the repository:
-   ```bash
-   git checkout -b feature-name
-   ```
-   2.Create a new branch for your feature or fix:
-
 ```bash
-git checkout -b feature-name
+    git checkout -b feature-name
 ```
 
-3.Commit your changes and push the branch:
+2. Create a new branch for your feature or fix:
 
 ```bash
-git push origin feature-name
+    git checkout -b feature-name
+```
+
+3. Commit your changes and push the branch:
+
+```bash
+    git push origin feature-name
 ```
 
 4.Open a pull request.
