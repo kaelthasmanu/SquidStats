@@ -1,0 +1,23 @@
+name: Dependency Alignment
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-alignment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.14"
+      - name: Install requirement parser
+        run: python -m pip install packaging==26.4
+      - name: Check direct dependency alignment
+        run: python -m unittest -v tests.test_dependency_alignment
