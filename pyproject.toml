@@ -1,3 +1,37 @@
+# Project dependencies for uv. This is an application, not an installable package.
+[project]
+name = "squidstats"
+version = "2.6.1"
+requires-python = ">=3.14"
+dependencies = [
+    "Flask",
+    "Flask-Babel",
+    "Flask-WTF",
+    "Flask-APScheduler",
+    "Flask-SocketIO",
+    "SQLAlchemy",
+    "alembic",
+    "python-dotenv",
+    "pymysql",
+    "psycopg2-binary",
+    "psutil",
+    "eventlet",
+    "pytz",
+    "requests",
+    "uvicorn",
+    "PyJWT",
+    "bcrypt",
+    "cryptography",
+    "telethon>=1.44.0",
+    "loguru",
+    "weasyprint",
+    "ldap3",
+    "pytest-asyncio",
+]
+
+[tool.uv]
+package = false
+
 [tool.ruff]
 # Configuración de Ruff para SquidStats
 line-length = 88
