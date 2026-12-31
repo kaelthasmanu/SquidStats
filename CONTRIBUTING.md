@@ -25,15 +25,26 @@ Thank you for your interest in contributing to SquidStats! This document provide
    ```
 
 3. **Install dependencies**
+
+   With pip:
    ```bash
    pip install -r requirements.txt
    ```
 
-   > **Note for maintainers:** Direct dependencies are declared in [`requirements.in`](requirements.in). The pinned [`requirements.txt`](requirements.txt) is generated automatically with `pip-compile --upgrade --generate-hashes --output-file requirements.txt requirements.in`.
+   Or with uv:
+   ```bash
+   uv sync --locked
+   ```
+
+   > **Note for maintainers:** Keep the direct dependencies in [`requirements.in`](requirements.in) and `project.dependencies` in [`pyproject.toml`](pyproject.toml) aligned. The pinned [`requirements.txt`](requirements.txt) is generated with `pip-compile --upgrade --generate-hashes --output-file requirements.txt requirements.in`; the uv lockfile is updated with `uv lock`.
 
 4. **Run the application**
    ```bash
    python app.py
+   ```
+   Or, with uv:
+   ```bash
+   uv run python app.py
    ```
 
 ## Code Quality Standards
