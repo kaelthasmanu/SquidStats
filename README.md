@@ -404,6 +404,14 @@ and the Compose plugin are required. The compose file reads configuration from
   pip install -r /opt/SquidStats/requirements.txt
 ```
 
+Alternatively, install the locked dependencies with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv sync --locked
+```
+
+After configuring `.env`, start the application with `uv run python app.py`.
+
 4. Create a .env file in the project root and add the following content:\
     Note: for use MARIADB need your own database running
    ```bash

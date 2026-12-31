@@ -404,6 +404,14 @@ SQLite en `./SquidStats` y publica el panel web en el puerto `5000`.
   pip install -r /opt/SquidStats/requirements.txt
 ```
 
+También puedes instalar las dependencias bloqueadas con [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv sync --locked
+```
+
+Después de configurar `.env`, inicia la aplicación con `uv run python app.py`.
+
 4. Crear un archivo .env en la raíz del proyecto y agregar el siguiente contenido:\
     Nota: para usar MARIADB necesitas tu propia base de datos ejecutándose
    ```bash
