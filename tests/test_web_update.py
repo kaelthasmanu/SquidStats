@@ -128,7 +128,7 @@ def test_update_routes_reject_authenticated_non_admin(login_as, path):
 def test_check_web_update_detects_newer_release(monkeypatch):
     """A newer GitHub release is reported as available."""
     response = Mock()
-    response.json.return_value = {"tag_name": "v2.7.0"}
+    response.json.return_value = {"tag_name": "v2.7.1"}
     response.raise_for_status.return_value = None
     monkeypatch.setattr(
         updateSquidStats.requests, "get", lambda *args, **kwargs: response
