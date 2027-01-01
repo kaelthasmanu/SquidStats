@@ -52,8 +52,8 @@ def test_update_status_returns_web_update_state(client, monkeypatch):
     )
     web_status = {
         "available": True,
-        "current": "2.6.1",
-        "latest": "2.7.0",
+        "current": "2.7",
+        "latest": "2.7.1",
         "error": None,
     }
     monkeypatch.setattr(main_routes, "check_web_update", lambda _version: web_status)
@@ -139,12 +139,12 @@ def test_check_web_update_detects_newer_release(monkeypatch):
         {"data": None, "timestamp": 0},
     )
 
-    result = updateSquidStats.check_web_update("2.6.1", force_refresh=True)
+    result = updateSquidStats.check_web_update("2.7", force_refresh=True)
 
     assert result == {
         "available": True,
-        "current": "2.6.1",
-        "latest": "v2.7.0",
+        "current": "2.7",
+        "latest": "v2.7.1",
         "error": None,
     }
 
@@ -162,9 +162,9 @@ def test_check_web_update_handles_github_failure(monkeypatch):
         {"data": None, "timestamp": 0},
     )
 
-    result = updateSquidStats.check_web_update("2.6.1", force_refresh=True)
+    result = updateSquidStats.check_web_update("2.7", force_refresh=True)
 
     assert result["available"] is False
-    assert result["current"] == "2.6.1"
+    assert result["current"] == "2.7"
     assert result["latest"] is None
     assert result["error"] == "No se pudo verificar la actualización de SquidStats"
