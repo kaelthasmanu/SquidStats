@@ -247,11 +247,11 @@ For the complete Kerberos / SPNEGO configuration, see the dedicated [English gui
 
 1. Install with script:
 ```bash
- curl -fsSL https://github.com/kaelthasmanu/SquidStats/releases/download/2.6.1/install.sh | sudo bash
+ curl -fsSL https://github.com/kaelthasmanu/SquidStats/releases/download/2.7/install.sh | sudo bash
 ```
 or
 ```bash
-  wget -qO- https://github.com/kaelthasmanu/SquidStats/releases/download/2.6.1/install.sh | sudo bash
+  wget -qO- https://github.com/kaelthasmanu/SquidStats/releases/download/2.7/install.sh | sudo bash
 ```
 
 #### Installation Options
@@ -416,7 +416,7 @@ After configuring `.env`, start the application with `uv run python app.py`.
     Note: for use MARIADB need your own database running
    ```bash
    # Application Version
-   VERSION="2.6.1"
+   VERSION="2.7"
    
    # Security Keys
    # Generate with: python3 -c 'import secrets; print(secrets.token_hex(32))'
@@ -527,7 +527,7 @@ Warning: 🚨 The first execution may cause high CPU usage.
 1. Get Script With curl o wget:
 
 ```bash
- wget https://github.com/kaelthasmanu/SquidStats/releases/download/2.6.1/install.sh
+ wget https://github.com/kaelthasmanu/SquidStats/releases/download/2.7/install.sh
 ```
 
 2. Add permission execution:
