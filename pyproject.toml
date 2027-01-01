@@ -1,7 +1,7 @@
 # Project dependencies for uv. This is an application, not an installable package.
 [project]
 name = "squidstats"
-version = "2.6.1"
+version = "2.7"
 requires-python = ">=3.14"
 dependencies = [
     "Flask",
@@ -30,7 +30,9 @@ dependencies = [
 ]
 
 [tool.uv]
-package = false
+constraint-dependencies = [
+    "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
 
 [tool.ruff]
 # Configuración de Ruff para SquidStats
